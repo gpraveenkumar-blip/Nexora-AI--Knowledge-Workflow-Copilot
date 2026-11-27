@@ -51,10 +51,3 @@ sentence-transformers>=2.7
 # Optional OCR for scanned PDFs (PyMuPDF is already installed above):
 #   pip install pytesseract pillow
 
- # --- retrieval
- pypdf>=4.0,<7.0
-+# PyMuPDF: builds the test/sample PDFs and powers the optional OCR path for scanned
-+# pages. Ingestion itself only needs pypdf, but the test suite imports it directly,
-+# so a clean install without it fails at collection.
-+pymupdf>=1.24,<2.0
- rank-bm25>=0.2.2
