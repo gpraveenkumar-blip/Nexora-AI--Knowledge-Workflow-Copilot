@@ -1,0 +1,41 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# databases
+*.db
+*.sqlite
+*.sqlite3
+
+# runtime storage (uploads, indexes, caches, traces)
+storage/
+!storage/.gitkeep
+samples/
+
+# frontend
+.streamlit/secrets.toml
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# build output
+dist/
+build/
+*.zip
+
+*.bak
+*.db-*

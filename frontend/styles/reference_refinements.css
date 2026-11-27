@@ -1,0 +1,106 @@
+
+/* ============================================================================
+   NEXORA AI — reference-match refinement layer (2026)
+   Keeps Streamlit's real widgets and backend bindings; visual-only overrides.
+   ========================================================================== */
+:root {
+  --nx-sidebar-w: 258px;
+  --nx-radius: 16px;
+  --nx-radius-sm: 11px;
+}
+.block-container { max-width: 1600px; padding: 1.1rem 1.65rem 3.5rem; }
+[data-testid="stSidebar"] {
+  box-shadow: 10px 0 34px -28px rgba(4, 10, 35, .72);
+}
+.nx-brand { padding: .55rem .45rem 1.05rem; gap: .72rem; }
+.nx-brand-mark {
+  width: 44px; height: 44px; flex-basis: 44px; border: 0;
+  background: linear-gradient(145deg, rgba(34,211,238,.14), rgba(99,102,241,.18));
+  border-radius: 13px; box-shadow: 0 10px 26px -13px rgba(34,211,238,.8);
+}
+.nx-brand-mark svg { width: 34px; height: 34px; }
+.nx-brand-name { font-size: 1.12rem; letter-spacing: -.04em; }
+.nx-brand-tag { max-width: 170px; line-height: 1.35; white-space: normal; }
+
+/* Bright ice-blue hero with a luminous right-side AI illustration. */
+.nx-hero {
+  min-height: 252px; padding: 1.8rem 2rem;
+  background:
+    radial-gradient(ellipse at 82% 42%, rgba(59,130,246,.22), transparent 40%),
+    radial-gradient(ellipse at 68% 100%, rgba(34,211,238,.16), transparent 43%),
+    linear-gradient(112deg, #ffffff 0%, #f2f5ff 42%, #dcecff 72%, #d7f4ff 100%);
+  border: 1px solid rgba(116, 145, 220, .20);
+  box-shadow: 0 20px 48px -34px rgba(49, 83, 190, .45);
+}
+.nx-hero::before {
+  background:
+    radial-gradient(circle at 83% 25%, rgba(59,130,246,.18), transparent 39%),
+    radial-gradient(circle at 58% 105%, rgba(124,58,237,.09), transparent 46%);
+}
+.nx-hero::after {
+  background-image: radial-gradient(rgba(70, 106, 190, .12) .8px, transparent .8px);
+  opacity: .36;
+  mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+}
+.nx-hero-body { max-width: 64%; }
+.nx-hero-eyebrow {
+  color: #4f46e5; background: rgba(99,102,241,.08);
+  border-color: rgba(99,102,241,.15);
+}
+.nx-hero-title { color: #101b43; font-size: clamp(1.8rem, 2.4vw, 2.35rem); }
+.nx-hero-title .nx-grad-text {
+  background: linear-gradient(100deg, #4338ca 0%, #4f46e5 48%, #0891b2 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.nx-hero-sub { color: #172554; font-size: 1.04rem; }
+.nx-hero-text { color: #52617e; }
+.nx-hero-art { filter: drop-shadow(0 18px 24px rgba(37,99,235,.16)); }
+.nx-hero-art svg { max-height: 245px; }
+.nx-hero .stButton > button:not([kind="primary"]) {
+  background: rgba(255,255,255,.82); color: #27346a;
+  border: 1px solid rgba(99,102,241,.2);
+}
+.nx-hero .stButton > button[kind="primary"] { background: linear-gradient(120deg,#6d28d9,#4f46e5); }
+
+/* Reference-like KPI and panel geometry. */
+.nx-kpi {
+  padding: .92rem .95rem; border-radius: 14px;
+  box-shadow: 0 8px 22px -18px rgba(15,23,42,.32);
+}
+.nx-kpi-value { font-size: 1.52rem; }
+.nx-kpi-icon { width: 38px; height: 38px; flex-basis: 38px; border-radius: 50%; }
+.nx-panel {
+  padding: .95rem 1rem 1rem; border-radius: 14px;
+  box-shadow: 0 8px 24px -20px rgba(15,23,42,.3);
+}
+.nx-panel-title { font-size: .91rem; }
+.nx-topbar-wrap { margin-bottom: .55rem; }
+.nx-topbar-wrap [data-testid="stTextInput"] input {
+  background: linear-gradient(100deg,#fff,#f5f7ff) !important;
+  border-color: #e1e7f5 !important;
+}
+.stButton > button { transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+.stButton > button:hover { transform: translateY(-1px); }
+[data-testid="stSidebarNav"] a { min-height: 39px; }
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  background: linear-gradient(105deg,#4f46e5,#6d28d9) !important;
+}
+[data-testid="stSidebar"] .nx-syscard { margin-top: .85rem; }
+[data-testid="stSidebar"] .nx-usercard { margin-top: .8rem; }
+
+/* Keep long data tables, chat and charts usable on smaller viewports. */
+@media (max-width: 1100px) {
+  .block-container { padding: 1rem 1rem 3rem; }
+  .nx-hero { padding: 1.35rem; min-height: 220px; }
+  .nx-hero-title { font-size: 1.7rem; }
+}
+@media (max-width: 760px) {
+  .block-container { padding: .8rem .75rem 2.5rem; }
+  .nx-hero { min-height: unset; padding: 1.15rem; }
+  .nx-hero-body { max-width: 100%; }
+  .nx-hero-art { opacity: .22; position: absolute; right: -18%; bottom: -6%; width: 62%; pointer-events: none; }
+  .nx-hero-title { font-size: 1.55rem; }
+  .nx-kpi { padding: .75rem; }
+  .nx-kpi-value { font-size: 1.28rem; }
+}

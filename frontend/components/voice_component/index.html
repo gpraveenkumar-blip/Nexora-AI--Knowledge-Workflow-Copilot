@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXORA voice</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8faff;
+    --border: #d4ddf0;
+    --text: #0b1533;
+    --muted: #5f6b8a;
+    --indigo: #4f46e5;
+    --violet: #7c3aed;
+    --danger: #f43f5e;
+    --green: #10b981;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: transparent;
+    font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: var(--text);
+  }
+  .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    padding: 2px 0 4px 0;
+  }
+  .mic {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 9px 16px 9px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13.5px; font-weight: 650; letter-spacing: .01em;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+    box-shadow: 0 1px 2px rgba(11, 21, 51, .06);
+  }
+  .mic:hover:not(:disabled) { border-color: var(--indigo); color: var(--indigo); }
+  .mic:active:not(:disabled) { transform: translateY(1px); }
+  .mic:disabled { opacity: .55; cursor: not-allowed; }
+  .mic[data-state="listening"] {
+    background: linear-gradient(135deg, #5b4cf6 0%, #7c3aed 100%);
+    border-color: transparent; color: #fff;
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, .55);
+    animation: pulse 1.6s infinite;
+  }
+  .mic[data-state="thinking"] {
+    background: linear-gradient(135deg, #5b4cf6 0%, #7c3aed 100%);
+    border-color: transparent; color: #fff;
+  }
+  .mic svg { width: 17px; height: 17px; flex: 0 0 auto; }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(124, 58, 237, .45); }
+    70%  { box-shadow: 0 0 0 12px rgba(124, 58, 237, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+  }
+  .toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
+    cursor: pointer; user-select: none;
+  }
+  .switch {
+    width: 38px; height: 21px; border-radius: 999px; background: var(--border);
+    position: relative; transition: background .16s ease; flex: 0 0 auto;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px;
+    border-radius: 50%; background: #fff; transition: transform .16s ease;
+    box-shadow: 0 1px 3px rgba(11, 21, 51, .28);
+  }
+  .toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .toggle input:checked + .switch { background: linear-gradient(135deg, #5b4cf6, #7c3aed); }
+  .toggle input:checked + .switch::after { transform: translateX(17px); }
+  .toggle input:focus-visible + .switch { outline: 2px solid rgba(99, 102, 241, .5); outline-offset: 2px; }
+
+  select {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 7px 10px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  select:focus-visible { outline: 2px solid rgba(99, 102, 241, .5); outline-offset: 1px; }
+
+  .status {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12.5px; color: var(--muted); min-height: 20px; line-height: 1.4;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); flex: 0 0 auto; }
+  .dot.live { background: var(--danger); animation: blink 1s infinite; }
+  .dot.ok { background: var(--green); }
+  @keyframes blink { 50% { opacity: .25; } }
+
+  .transcript {
+    flex: 1 1 240px; min-width: 180px;
+    font-size: 12.5px; color: var(--text); font-style: italic;
+    padding: 6px 10px; border-radius: 10px;
+    background: var(--surface); border: 1px dashed var(--border);
+    max-height: 62px; overflow: auto; line-height: 1.45;
+  }
+  .transcript:empty { display: none; }
+  .hint { font-size: 11.5px; color: var(--muted); flex-basis: 100%; line-height: 1.5; }
+  .hint code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 5px; padding: 0 4px; font-size: 11px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <button class="mic" id="mic" type="button" aria-live="polite" data-state="idle">
+    <svg id="micIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="9" y="2.5" width="6" height="11" rx="3"></rect>
+      <path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path>
+      <path d="M12 17.5V21"></path>
+      <path d="M8.5 21h7"></path>
+    </svg>
+    <span id="micLabel">Speak to ask</span>
+  </button>
+
+  <label class="toggle" title="Speak every answer out loud">
+    <input type="checkbox" id="autospeak" />
+    <span class="switch"></span>
+    <span>Speak answers</span>
+  </label>
+
+  <label class="toggle" title="Keep listening after each answer">
+    <input type="checkbox" id="handsfree" />
+    <span class="switch"></span>
+    <span>Hands-free</span>
+  </label>
+
+  <select id="lang" title="Recognition language">
+    <option value="en-IN">English (India)</option>
+    <option value="en-US">English (US)</option>
+    <option value="en-GB">English (UK)</option>
+    <option value="hi-IN">हिन्दी</option>
+    <option value="bn-IN">বাংলা</option>
+    <option value="ta-IN">தமிழ்</option>
+    <option value="te-IN">తెలుగు</option>
+    <option value="mr-IN">मराठी</option>
+    <option value="gu-IN">ગુજરાતી</option>
+    <option value="kn-IN">ಕನ್ನಡ</option>
+    <option value="ml-IN">മലയാളം</option>
+    <option value="pa-IN">ਪੰਜਾਬੀ</option>
+    <option value="ur-IN">اردو</option>
+  </select>
+
+  <span class="status" id="status"><span class="dot" id="dot"></span><span id="statusText">Ready</span></span>
+  <div class="transcript" id="transcript"></div>
+  <div class="hint" id="hint" hidden></div>
+</div>
+
+<script>
+/* ---------------------------------------------------------------- protocol */
+function send(type, data) {
+  window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type: type }, data || {}), "*");
+}
+const Streamlit = {
+  RENDER_EVENT: "streamlit:render",
+  events: new EventTarget(),
+  ready() { send("streamlit:componentReady", { apiVersion: 1 }); },
+  height(h) { send("streamlit:setFrameHeight", { height: Math.ceil(h) }); },
+  value(v) { send("streamlit:setComponentValue", { value: v, dataType: "json" }); },
+  on(ev, cb) { this.events.addEventListener(ev, (e) => cb(e.detail)); }
+};
+window.addEventListener("message", (event) => {
+  if (!event.data || event.data.type !== Streamlit.RENDER_EVENT) return;
+  let args = event.data.args;
+  if (typeof args === "string") { try { args = JSON.parse(args); } catch (e) { args = {}; } }
+  Streamlit.events.dispatchEvent(new CustomEvent("render", { detail: args || {} }));
+});
+
+/* -------------------------------------------------------------------- state */
+const el = {
+  mic: document.getElementById("mic"),
+  label: document.getElementById("micLabel"),
+  status: document.getElementById("statusText"),
+  dot: document.getElementById("dot"),
+  transcript: document.getElementById("transcript"),
+  autospeak: document.getElementById("autospeak"),
+  handsfree: document.getElementById("handsfree"),
+  lang: document.getElementById("lang"),
+  hint: document.getElementById("hint"),
+  wrap: document.getElementById("wrap"),
+};
+
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognizer = null;
+let listening = false;
+let lastSpokenId = null;
+let args = {};
+let lastEmitTs = 0;
+
+function setStatus(text, tone) {
+  el.status.textContent = text;
+  el.dot.className = "dot" + (tone ? " " + tone : "");
+}
+
+function setMic(state, label) {
+  el.mic.dataset.state = state;
+  if (label) el.label.textContent = label;
+  el.mic.setAttribute("aria-pressed", state === "listening" ? "true" : "false");
+}
+
+function resize() {
+  Streamlit.height(document.body.scrollHeight + 6);
+}
+
+function applyTheme(a) {
+  const root = document.documentElement.style;
+  const map = {
+    bg: "--bg", surface: "--surface", border: "--border", text: "--text",
+    muted: "--muted", indigo: "--indigo",
+  };
+  Object.entries(map).forEach(([key, cssVar]) => {
+    if (a[key]) root.setProperty(cssVar, a[key]);
+  });
+}
+
+function emit(payload) {
+  Streamlit.value(payload);
+}
+
+function submitTranscript(text) {
+  const clean = (text || "").trim();
+  if (!clean) return;
+  el.transcript.textContent = clean;
+  lastEmitTs = Date.now();
+  setStatus("Sending your question…", "ok");
+  setMic("thinking", "Thinking…");
+  emit({ type: "ask", text: clean, ts: lastEmitTs, lang: el.lang.value });
+}
+
+/* ---------------------------------------------------------------- speaking */
+function speak(text, id) {
+  if (!text || !("speechSynthesis" in window)) return false;
+  if (id != null && id === lastSpokenId) return false;
+  lastSpokenId = id;
+  window.speechSynthesis.cancel();
+  const clean = String(text)
+    .replace(/```[\s\S]*?```/g, " code block omitted. ")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\[(\d+)\]/g, "")          // citation markers
+    .replace(/[*_>#|]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 1200);
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = el.lang.value || "en-IN";
+  utter.rate = 1.02;
+  utter.pitch = 1;
+  const match = (window.speechSynthesis.getVoices() || []).find(
+    (v) => v.lang && v.lang.toLowerCase() === utter.lang.toLowerCase()
+  );
+  if (match) utter.voice = match;
+  utter.onstart = () => setStatus("Speaking the answer…", "ok");
+  utter.onend = () => {
+    setStatus("Ready", "");
+    setMic("idle", "Speak to ask");
+    if (el.handsfree.checked) setTimeout(() => startListening(), 350);
+  };
+  utter.onerror = () => {
+    setStatus("Could not speak the answer on this device.", "");
+    setMic("idle", "Speak to ask");
+  };
+  window.speechSynthesis.speak(utter);
+  return true;
+}
+
+/* --------------------------------------------------------------- listening */
+function startListening() {
+  if (!Recognition) return;
+  if (listening) { stopListening(); return; }
+  try {
+    recognizer = new Recognition();
+  } catch (err) {
+    setStatus("Microphone unavailable.", "");
+    return;
+  }
+  recognizer.lang = el.lang.value;
+  recognizer.interimResults = true;
+  recognizer.continuous = false;
+  recognizer.maxAlternatives = 1;
+
+  recognizer.onstart = () => {
+    listening = true;
+    setMic("listening", "Listening…");
+    setStatus("Listening — speak now", "live");
+    el.transcript.textContent = "";
+    resize();
+  };
+  recognizer.onresult = (event) => {
+    let interim = "";
+    let final = "";
+    for (let i = event.resultIndex; i < event.results.length; i += 1) {
+      const chunk = event.results[i][0].transcript;
+      if (event.results[i].isFinal) final += chunk; else interim += chunk;
+    }
+    if (interim) el.transcript.textContent = interim;
+    if (final) submitTranscript(final);
+  };
+  recognizer.onerror = (event) => {
+    listening = false;
+    const code = event.error || "unknown";
+    if (code === "not-allowed" || code === "service-not-allowed") {
+      setStatus("Microphone permission was blocked — allow it in the browser.", "");
+      el.hint.hidden = false;
+    } else if (code === "no-speech") {
+      setStatus("I did not catch that — try again.", "");
+    } else if (code === "audio-capture") {
+      setStatus("No microphone found on this device.", "");
+    } else {
+      setStatus("Voice input error: " + code, "");
+    }
+    setMic("idle", "Speak to ask");
+    resize();
+  };
+  recognizer.onend = () => {
+    listening = false;
+    if (el.mic.dataset.state === "listening") setMic("idle", "Speak to ask");
+    if (el.mic.dataset.state === "listening") setStatus("Ready", "");
+  };
+  try {
+    recognizer.start();
+  } catch (err) {
+    setStatus("Could not start the microphone.", "");
+    setMic("idle", "Speak to ask");
+  }
+}
+
+function stopListening() {
+  listening = false;
+  try { if (recognizer) recognizer.stop(); } catch (err) { /* ignore */ }
+  setMic("idle", "Speak to ask");
+  setStatus("Ready", "");
+}
+
+/* ------------------------------------------------------------------ events */
+el.mic.addEventListener("click", () => {
+  if (!Recognition) {
+    setStatus("This browser has no speech recognition — use the audio clip option.", "");
+    return;
+  }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  startListening();
+});
+
+el.autospeak.addEventListener("change", () => {
+  emit({ type: "autospeak", value: el.autospeak.checked, ts: Date.now() });
+});
+el.handsfree.addEventListener("change", () => {
+  emit({ type: "handsfree", value: el.handsfree.checked, ts: Date.now() });
+});
+el.lang.addEventListener("change", () => {
+  emit({ type: "lang", value: el.lang.value, ts: Date.now() });
+});
+
+/* -------------------------------------------------------------- from Python */
+Streamlit.on("render", (nextArgs) => {
+  args = nextArgs || {};
+  applyTheme(args);
+  if (args.lang && args.lang !== el.lang.value) el.lang.value = args.lang;
+  if (typeof args.auto_speak === "boolean") el.autospeak.checked = args.auto_speak;
+  if (typeof args.hands_free === "boolean") el.handsfree.checked = args.hands_free;
+
+  if (args.state === "thinking") {
+    setMic("thinking", "Thinking…");
+    setStatus("Working on your answer…", "ok");
+  } else if (args.state === "ready" && !listening) {
+    setMic("idle", "Speak to ask");
+    setStatus("Ready", "");
+  }
+
+  if (args.unsupported_hint) {
+    el.hint.hidden = false;
+    el.hint.innerHTML = args.unsupported_hint;
+  }
+
+  if (args.speak_text && args.auto_speak) {
+    speak(args.speak_text, args.speak_id);
+  }
+  resize();
+});
+
+if (!Recognition) {
+  el.mic.disabled = true;
+  setStatus("Voice input needs Chrome, Edge or Safari.", "");
+  el.hint.hidden = false;
+  el.hint.innerHTML =
+    "This browser does not expose the Web Speech API. Use the <code>Audio clip</code> " +
+    "button to record and transcribe instead, or open the app in Chrome/Edge.";
+}
+
+/* Test hook: lets an automated check drive the same path a real transcript takes. */
+window.__nxVoiceEmit = function (text) { submitTranscript(text); };
+window.__nxVoiceSpeak = function (text) { return speak(text, "manual-" + Date.now()); };
+
+Streamlit.ready();
+window.addEventListener("load", () => { resize(); setTimeout(resize, 120); });
+setTimeout(resize, 400);
+</script>
+</body>
+</html>

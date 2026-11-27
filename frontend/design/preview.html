@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA AI — design system preview</title>
+<!--
+  Static design reference.
+
+  This file renders the *same* stylesheets the Streamlit app uses
+  (../styles/theme.css and ../styles/components.css) with the same class names,
+  so what you see here is the design language of the product without needing to
+  start the backend.
+
+  It is a style guide, not a second app: the real UI is frontend/app.py.
+  Open it directly in a browser:  frontend/design/preview.html
+-->
+<link rel="stylesheet" href="../styles/theme.css">
+<link rel="stylesheet" href="../styles/components.css">
+<style>
+  body { margin: 0; background: var(--nx-bg); }
+  .shell { display: flex; min-height: 100vh; }
+  .mock-sidebar {
+    width: var(--nx-sidebar-w); flex: 0 0 var(--nx-sidebar-w);
+    background: var(--nx-grad-sidebar); padding: 0.9rem 0.85rem;
+    position: relative; overflow: hidden;
+  }
+  .mock-sidebar::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 320px;
+    background: radial-gradient(120% 90% at 20% 0%, rgba(99,102,241,.42) 0%,
+                rgba(34,211,238,.10) 45%, transparent 72%);
+    pointer-events: none;
+  }
+  .mock-main { flex: 1 1 auto; padding: 1.35rem 2.2rem 3rem 2.2rem; max-width: 1180px; }
+  .mock-nav a {
+    display: flex; align-items: center; gap: .62rem; padding: .5rem .68rem;
+    border-radius: var(--nx-radius-sm); color: rgba(255,255,255,.74);
+    font-size: .865rem; font-weight: 550; text-decoration: none;
+    border: 1px solid transparent; position: relative;
+  }
+  .mock-nav a:hover { background: rgba(255,255,255,.07); color: #fff; }
+  .mock-nav a.active {
+    background: linear-gradient(135deg,#4f46e5,#7c3aed); color: #fff;
+    border-color: rgba(255,255,255,.18);
+    box-shadow: 0 12px 26px -12px rgba(99,102,241,.95), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .mock-nav a.active::before {
+    content: ""; position: absolute; left: -.85rem; top: 50%; transform: translateY(-50%);
+    width: 3px; height: 22px; border-radius: 0 3px 3px 0; background: #a5b4fc;
+    box-shadow: 0 0 14px 2px rgba(165,180,252,.9);
+  }
+  .mock-nav a .nx-badge { margin-left: auto; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+  .grid-3 { display: grid; grid-template-columns: 1.55fr 1.15fr 1fr; gap: 1rem; }
+  .mock-hero { display: flex; align-items: center; gap: 1rem; }
+  .mock-hero > div:first-child { flex: 1.15; }
+  .mock-hero > div:last-child { flex: 1; display: flex; justify-content: flex-end; }
+  .mock-hero svg { width: 100%; max-height: 250px; }
+  .swatches { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .swatch { width: 62px; text-align: center; font-size: .62rem; color: var(--nx-muted); }
+  .swatch i { display: block; height: 40px; border-radius: 10px; margin-bottom: .25rem; }
+  @media (max-width: 1100px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: 1fr; }
+    .mock-sidebar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============================ sidebar ============================ -->
+  <aside class="mock-sidebar">
+    <div class="nx-brand">
+      <div class="nx-brand-mark"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="nxLogoA" x1="4" y1="30" x2="22" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="nxLogoB" x1="10" y1="6" x2="32" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="0.5" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="nxLogoC" x1="22" y1="30" x2="32" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <path d="M7.5 29.5L11.2 7.5C11.4 6.2 12.8 5.6 13.9 6.3L16.5 8.1L12.6 29.5C12.4 30.6 11.4 31.3 10.3 31.1L8.4 30.8C7.8 30.7 7.4 30.1 7.5 29.5Z"
+        fill="url(#nxLogoA)"/>
+  <path d="M12.2 6.6C13.1 5.9 14.4 6.1 15.1 7.1L25.4 26.8C26.1 28.1 25.3 29.8 23.8 30.1L21.9 30.5C21.1 30.7 20.2 30.2 19.8 29.4L11.4 10.6C10.9 9.2 11.2 7.4 12.2 6.6Z"
+        fill="url(#nxLogoB)"/>
+  <path d="M23.4 29.6L27.1 7.6C27.3 6.4 28.4 5.7 29.6 5.9L31.4 6.3C32.1 6.4 32.5 7.1 32.4 7.8L28.5 29.6C28.3 30.7 27.3 31.4 26.1 31.2L24.3 30.9C23.7 30.8 23.3 30.2 23.4 29.6Z"
+        fill="url(#nxLogoC)"/>
+</svg></div>
+      <div class="nx-brand-text">
+        <span class="nx-brand-name">NEXORA <em>AI</em></span>
+        <span class="nx-brand-tag">Intelligent Knowledge &amp; Workflow Copilot</span>
+      </div>
+    </div>
+
+    <div class="mock-nav">
+      <a class="active" href="#">◧ Dashboard</a>
+      <a href="#">💬 AI Assistant</a>
+      <a href="#">📚 Knowledge Base</a>
+      <a href="#">🔍 Search Explorer</a>
+      <a href="#">🤖 AI Agents</a>
+      <a href="#">⑃ Workflows</a>
+      <a href="#">🛡 Approvals <span class="nx-badge nx-badge--err">3</span></a>
+      <a href="#">🧰 Tool Registry</a>
+      <a href="#">🕘 Activity History</a>
+      <a href="#">📈 Evaluations</a>
+      <a href="#">👁 Observability</a>
+      <a href="#">⚙ Settings</a>
+    </div>
+
+    <div class="nx-syscard" style="margin-top:1rem">
+      <div class="nx-syscard-head">
+        <span class="nx-syscard-title">System</span>
+        <span class="nx-badge nx-badge--ok">live</span>
+      </div>
+      <div class="nx-sysrow"><span>Provider</span><span>groq</span></div>
+      <div class="nx-sysrow"><span>Embeddings</span><span>hashing</span></div>
+      <div class="nx-sysrow"><span>Index</span><span>faiss · 1,284</span></div>
+    </div>
+
+    <div class="nx-usercard">
+      <div class="nx-avatar">PK</div>
+      <div class="nx-user-meta">
+        <div class="nx-user-name">Praveen Kumar</div>
+        <div class="nx-user-role">admin</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================== main ============================== -->
+  <main class="mock-main">
+
+    <!-- top bar -->
+    <div class="nx-topbar">
+      <div class="nx-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5 20 20"/>
+        </svg>
+        <span>Search across your knowledge base, agents and workflows…</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.45rem">
+        <span style="display:inline-flex;align-items:center;gap:.4rem;font-size:.76rem;
+                     color:var(--nx-text-soft)">
+          <span class="nx-dot" style="background:var(--nx-green)"></span> groq · llama-3.3-70b
+        </span>
+        <div class="nx-iconbtn"><span class="nx-dot-badge">3</span>🔔</div>
+        <div class="nx-iconbtn">⚙</div>
+      </div>
+      <button class="nx-hero-btn nx-hero-btn--primary"
+              style="background:var(--nx-grad-btn);color:#fff;border:none">
+        Ask NEXORA AI
+      </button>
+    </div>
+
+    <!-- hero -->
+    <div style="position:relative;border-radius:22px;padding:1.75rem 1.9rem;
+                background:var(--nx-grad-hero);overflow:hidden;isolation:isolate;
+                box-shadow:0 26px 60px -30px rgba(79,70,229,.9);margin-bottom:1.15rem">
+      <div style="position:absolute;inset:0;z-index:-1;
+                  background-image:radial-gradient(circle at 82% 26%, rgba(34,211,238,.4) 0%, transparent 40%),
+                                   radial-gradient(circle at 12% 108%, rgba(124,58,237,.55) 0%, transparent 52%)"></div>
+      <div class="mock-hero">
+        <div>
+          <span class="nx-hero-eyebrow">✦ Workspace ready</span>
+          <div class="nx-hero-title">Welcome to <span class="nx-grad-text">NEXORA AI</span></div>
+          <div class="nx-hero-sub">Your Intelligent Knowledge &amp; Workflow Copilot</div>
+          <div class="nx-hero-text">Search, analyse, automate and collaborate across your documents —
+            with page-level citations, tool-using agents and human-approved workflows.</div>
+          <div class="nx-hero-actions">
+            <span class="nx-hero-btn nx-hero-btn--primary">Start AI Assistant →</span>
+            <span class="nx-hero-btn nx-hero-btn--ghost">Explore features</span>
+          </div>
+        </div>
+        <div id="hero-art"></div>
+      </div>
+    </div>
+
+    <!-- KPI row -->
+    <div class="grid-4" style="margin-bottom:1rem">
+      <div class="nx-kpi">
+        <div class="nx-kpi-icon nx-kpi-icon--indigo">▤</div>
+        <div class="nx-kpi-body">
+          <div class="nx-kpi-value">12</div>
+          <div class="nx-kpi-label">Knowledge sources</div>
+          <div class="nx-kpi-trend nx-kpi-trend--up">▲ +20%<em>vs previous 7 days</em></div>
+        </div>
+      </div>
+      <div class="nx-kpi">
+        <div class="nx-kpi-icon nx-kpi-icon--violet">💬</div>
+        <div class="nx-kpi-body">
+          <div class="nx-kpi-value">248</div>
+          <div class="nx-kpi-label">Model requests (30d)</div>
+          <div class="nx-kpi-trend nx-kpi-trend--up">▲ +32%<em>vs previous 7 days</em></div>
+        </div>
+      </div>
+      <div class="nx-kpi">
+        <div class="nx-kpi-icon nx-kpi-icon--amber">🤖</div>
+        <div class="nx-kpi-body">
+          <div class="nx-kpi-value">37</div>
+          <div class="nx-kpi-label">Agent executions</div>
+          <div class="nx-kpi-trend nx-kpi-trend--flat">21 tasks created</div>
+        </div>
+      </div>
+      <div class="nx-kpi">
+        <div class="nx-kpi-icon nx-kpi-icon--rose">🛡</div>
+        <div class="nx-kpi-body">
+          <div class="nx-kpi-value">3</div>
+          <div class="nx-kpi-label">Pending approvals</div>
+          <div class="nx-kpi-trend nx-kpi-trend--flat">needs review</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- panels -->
+    <div class="grid-3">
+      <div class="nx-panel">
+        <div class="nx-panel-head">
+          <div>
+            <div class="nx-panel-title">Analytics Overview</div>
+            <div class="nx-panel-sub">Model requests and token volume, last 14 days</div>
+          </div>
+          <span class="nx-panel-link">Observability →</span>
+        </div>
+        <svg viewBox="0 0 420 150" style="width:100%;height:auto">
+          <defs>
+            <linearGradient id="fillA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#22d3ee" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(122,134,153,.16)">
+            <line x1="0" y1="30" x2="420" y2="30"/><line x1="0" y1="70" x2="420" y2="70"/>
+            <line x1="0" y1="110" x2="420" y2="110"/>
+          </g>
+          <path d="M0 96C40 92 60 60 96 62s56 34 92 26 60-44 96-34 60 30 96 14"
+                fill="none" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M0 96C40 92 60 60 96 62s56 34 92 26 60-44 96-34 60 30 96 14V150H0Z"
+                fill="url(#fillA)" stroke="none"/>
+          <path d="M0 118C44 112 64 88 100 90s56 26 92 20 60-30 96-24 60 22 96 10"
+                fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div style="display:flex;gap:1.1rem;font-size:.72rem;color:var(--nx-muted);margin-top:.3rem">
+          <span><span class="nx-dot" style="background:#22d3ee"></span> Requests</span>
+          <span><span class="nx-dot" style="background:#7c3aed"></span> Tokens (thousands)</span>
+        </div>
+      </div>
+
+      <div class="nx-panel">
+        <div class="nx-panel-head">
+          <div>
+            <div class="nx-panel-title">Recent Activity</div>
+            <div class="nx-panel-sub">Live audit trail</div>
+          </div>
+          <span class="nx-panel-link">View all →</span>
+        </div>
+        <div class="nx-feed">
+          <div class="nx-feed-item">
+            <div class="nx-feed-icon nx-kpi-icon--indigo">▤</div>
+            <div class="nx-feed-text">
+              <div class="nx-feed-title">Document indexed</div>
+              <div class="nx-feed-meta">handbook.pdf · 4 pages, 4 chunks</div>
+            </div>
+            <div class="nx-feed-meta">2 min ago</div>
+          </div>
+          <div class="nx-feed-item">
+            <div class="nx-feed-icon nx-kpi-icon--cyan">⑃</div>
+            <div class="nx-feed-text">
+              <div class="nx-feed-title">Workflow executed</div>
+              <div class="nx-feed-meta">Vendor review · 2 actions</div>
+            </div>
+            <div class="nx-feed-meta">5 min ago</div>
+          </div>
+          <div class="nx-feed-item">
+            <div class="nx-feed-icon nx-kpi-icon--amber">🛡</div>
+            <div class="nx-feed-text">
+              <div class="nx-feed-title">Approval required</div>
+              <div class="nx-feed-meta">Draft v2 waiting for review</div>
+            </div>
+            <div class="nx-feed-meta">7 min ago</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-panel">
+        <div class="nx-panel-head">
+          <div>
+            <div class="nx-panel-title">Quick Actions</div>
+            <div class="nx-panel-sub">Jump straight in</div>
+          </div>
+        </div>
+        <div class="nx-qa"><span class="nx-qa-icon">⬆</span> Upload Document</div>
+        <div class="nx-qa"><span class="nx-qa-icon">⑃</span> Create Workflow</div>
+        <div class="nx-qa"><span class="nx-qa-icon">🔍</span> Search Knowledge</div>
+        <div class="nx-qa"><span class="nx-qa-icon">🤖</span> Manage Agents</div>
+      </div>
+    </div>
+
+    <!-- components -->
+    <div class="nx-section-title">Components</div>
+    <div class="grid-3">
+      <div class="nx-panel">
+        <div class="nx-panel-title" style="margin-bottom:.6rem">Status badges</div>
+        <div class="nx-chip-row">
+          <span class="nx-badge nx-badge--ok">Indexed</span>
+          <span class="nx-badge nx-badge--warn">Awaiting approval</span>
+          <span class="nx-badge nx-badge--err">Failed</span>
+          <span class="nx-badge nx-badge--info">Low risk</span>
+          <span class="nx-badge nx-badge--muted">Draft</span>
+        </div>
+        <div class="nx-panel-title" style="margin:.9rem 0 .5rem 0">Alerts</div>
+        <div class="nx-alert nx-alert--info">◉ No provider key configured.</div>
+        <div class="nx-alert nx-alert--warn">⚠ Re-index required.</div>
+      </div>
+
+      <div class="nx-panel">
+        <div class="nx-panel-title" style="margin-bottom:.6rem">Empty state</div>
+        <div class="nx-empty" style="padding:1rem">
+          <div class="nx-empty-art" style="width:110px;height:84px" id="empty-art"></div>
+          <div class="nx-empty-title">Nothing here yet</div>
+          <div class="nx-empty-body">Upload a PDF to get started.</div>
+        </div>
+      </div>
+
+      <div class="nx-panel">
+        <div class="nx-panel-title" style="margin-bottom:.6rem">Palette</div>
+        <div class="swatches">
+          <div class="swatch"><i style="background:#4f46e5"></i>indigo</div>
+          <div class="swatch"><i style="background:#7c3aed"></i>violet</div>
+          <div class="swatch"><i style="background:#3b82f6"></i>blue</div>
+          <div class="swatch"><i style="background:#22d3ee"></i>cyan</div>
+          <div class="swatch"><i style="background:#10b981"></i>green</div>
+          <div class="swatch"><i style="background:#f59e0b"></i>amber</div>
+          <div class="swatch"><i style="background:#f43f5e"></i>rose</div>
+          <div class="swatch"><i style="background:#0a1027"></i>navy</div>
+        </div>
+        <div class="nx-kv" style="margin-top:.8rem">
+          <span class="nx-kv-key">Radius</span><span class="nx-kv-val">18px cards · 12px controls</span>
+        </div>
+        <div class="nx-kv">
+          <span class="nx-kv-key">Type</span><span class="nx-kv-val">Inter 400–800</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="nx-hint" style="margin-top:1.4rem">
+      Static style guide — same stylesheets as the app. The live UI is
+      <code>streamlit run frontend/app.py</code>.
+    </p>
+  </main>
+</div>
+
+<script>
+/* The illustrations are the same SVGs the Python components emit; inlining them
+   here keeps this page a single file with no build step. */
+const HERO = `<svg viewBox="0 0 580 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="nxHeroBg" x1="40" y1="20" x2="560" y2="290" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#3b82f6" stop-opacity=".18"/>
+<stop offset="0.5" stop-color="#4f46e5" stop-opacity=".42"/>
+<stop offset="1" stop-color="#0b1533" stop-opacity=".86"/>
+</linearGradient>
+<linearGradient id="nxCyberSkin" x1="350" y1="36" x2="490" y2="280" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#e0f2fe"/>
+<stop offset="0.45" stop-color="#a5c8ff"/>
+<stop offset="1" stop-color="#4f67d6"/>
+</linearGradient>
+<linearGradient id="nxArmor" x1="340" y1="180" x2="530" y2="295" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#dbeafe"/>
+<stop offset="0.5" stop-color="#6366f1"/>
+<stop offset="1" stop-color="#1e1b4b"/>
+</linearGradient>
+<linearGradient id="nxHolo" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
+<stop offset="1" stop-color="#38bdf8" stop-opacity=".08"/>
+</linearGradient>
+<linearGradient id="nxBeam" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee"/>
+<stop offset="0.55" stop-color="#818cf8"/>
+<stop offset="1" stop-color="#c084fc"/>
+</linearGradient>
+<radialGradient id="nxAuraCyan" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#22d3ee" stop-opacity=".68"/>
+<stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="nxAuraViolet" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/>
+<stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+</radialGradient>
+<filter id="nxSoftGlow" x="-30%" y="-30%" width="160%" height="160%">
+<feGaussianBlur stdDeviation="10"/>
+</filter>
+</defs>
+<rect x="20" y="6" width="552" height="288" rx="22" fill="url(#nxHeroBg)"/>
+<circle cx="430" cy="115" r="128" fill="url(#nxAuraCyan)"/>
+<circle cx="215" cy="185" r="110" fill="url(#nxAuraViolet)"/>
+<g stroke="#67e8f9" stroke-opacity=".28" stroke-width="1.2">
+<path d="M40 244H150L180 214H280"/>
+<path d="M72 266H205L232 238H335"/>
+<path d="M165 44H255L278 68H352"/>
+</g>
+<g fill="#67e8f9">
+<circle cx="150" cy="244" r="2.8"/><circle cx="280" cy="214" r="3"/>
+<circle cx="255" cy="44" r="2.5"/><circle cx="352" cy="68" r="2.8"/>
+</g>
+<g>
+<rect x="42" y="102" width="114" height="90" rx="14" fill="url(#nxHolo)" stroke="#a5f3fc" stroke-opacity=".5" stroke-width="1.2"/>
+<rect x="56" y="116" width="46" height="5" rx="2.5" fill="#e0f2fe" opacity=".82"/>
+<rect x="56" y="160" width="12" height="18" rx="4" fill="#22d3ee" opacity=".9"/>
+<rect x="74" y="148" width="12" height="30" rx="4" fill="#60a5fa" opacity=".92"/>
+<rect x="92" y="136" width="12" height="42" rx="4" fill="#a78bfa" opacity=".95"/>
+<rect x="110" y="152" width="12" height="26" rx="4" fill="#67e8f9" opacity=".78"/>
+<rect x="128" y="130" width="12" height="48" rx="4" fill="#ffffff" opacity=".82"/>
+<circle cx="140" cy="118" r="3.5" fill="#22d3ee"/>
+</g>
+<g>
+<rect x="172" y="64" width="154" height="128" rx="16" fill="url(#nxHolo)" stroke="#e0f2fe" stroke-opacity=".6" stroke-width="1.3"/>
+<rect x="188" y="79" width="54" height="5" rx="2.5" fill="#ffffff" opacity=".8"/>
+<circle cx="308" cy="81" r="4" fill="#22d3ee"/>
+<circle cx="294" cy="81" r="4" fill="#a78bfa"/>
+<circle cx="249" cy="134" r="34" fill="#22d3ee" opacity=".16" filter="url(#nxSoftGlow)"/>
+<path d="M249 102c-15 0-27 11-27 25 0 9 5 17 13 21v7c0 4 3 7 7 7h14c4 0 7-3 7-7v-7c8-4 13-12 13-21 0-14-12-25-27-25Z"
+fill="#0f1b4c" fill-opacity=".42" stroke="url(#nxBeam)" stroke-width="2"/>
+<g stroke="#a5f3fc" stroke-width="1.25" stroke-opacity=".85">
+<path d="M249 104v56M233 118l16 10 16-10M228 134l21 8 21-8M236 148l13-6 13 6"/>
+</g>
+<g fill="#e0f2fe">
+<circle cx="249" cy="108" r="2.8"/><circle cx="233" cy="118" r="2.5"/><circle cx="265" cy="118" r="2.5"/>
+<circle cx="249" cy="128" r="3.2"/><circle cx="228" cy="134" r="2.4"/><circle cx="270" cy="134" r="2.4"/>
+<circle cx="249" cy="142" r="2.8"/>
+</g>
+</g>
+<g>
+<rect x="130" y="210" width="152" height="58" rx="14" fill="url(#nxHolo)" stroke="#a5b4fc" stroke-opacity=".48" stroke-width="1.1"/>
+<path d="M146 250c12-4 18-18 30-16s18 11 30 7 20-20 34-18 16 10 26 4"
+stroke="url(#nxBeam)" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="266" cy="227" r="4" fill="#22d3ee"/>
+<rect x="146" y="222" width="44" height="4.5" rx="2.2" fill="#ffffff" opacity=".75"/>
+</g>
+<g>
+<path d="M352 294c8-46 34-74 80-82 48-8 94 12 118 82H352Z" fill="url(#nxArmor)" stroke="#93c5fd" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M396 220c18 12 52 14 74 0" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+<path d="M402 246c16 8 44 8 62 0" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+<path d="M412 178h42v44c-14 8-28 8-42 0v-44Z" fill="#7c98e8" stroke="#bae6fd" stroke-opacity=".5"/>
+<path d="M424 188v28M438 188v28" stroke="#67e8f9" stroke-width="1.4" opacity=".7"/>
+<path d="M428 42c44 0 74 30 74 74 0 38-20 72-56 78-28 4-54-12-62-42-3-10-9-16-8-22 1-5 7-8 9-15-5-6-3-16 1-23 7-30 16-50 42-50Z"
+fill="url(#nxCyberSkin)" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.5"/>
+<path d="M388 118c6-3 14-3 20 0" stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="398" cy="126" rx="6.5" ry="3.4" fill="#0f172a"/>
+<circle cx="397" cy="126" r="2.2" fill="#22d3ee"/>
+<path d="M391 154c7 4 16 4 23 1" stroke="#3b52a5" stroke-width="2" stroke-linecap="round"/>
+<path d="M412 45c44-8 84 18 92 66" stroke="#1e1b4b" stroke-width="11" stroke-linecap="round"/>
+<path d="M412 45c44-8 84 18 92 66" stroke="url(#nxBeam)" stroke-width="3.2" stroke-linecap="round"/>
+<ellipse cx="472" cy="126" rx="22" ry="28" fill="#131c42" stroke="#67e8f9" stroke-width="2.4"/>
+<ellipse cx="472" cy="126" rx="13" ry="17" fill="#1e295e" stroke="#a78bfa" stroke-width="1.6"/>
+<circle cx="472" cy="126" r="6" fill="#22d3ee"/>
+<circle cx="472" cy="126" r="11" fill="#22d3ee" opacity=".25"/>
+</g>
+<g fill="#ffffff" opacity=".8">
+<circle cx="144" cy="70" r="2.4"/><circle cx="348" cy="36" r="2.2"/>
+<circle cx="534" cy="74" r="2.6"/><circle cx="332" cy="242" r="2.2"/>
+</g>
+</svg>`;
+
+const EMPTY = `<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="nxEmptyA" x1="28" y1="28" x2="132" y2="100" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#4f46e5"/><stop offset="0.55" stop-color="#7c3aed"/><stop offset="1" stop-color="#22d3ee"/>
+</linearGradient>
+<linearGradient id="nxEmptyB" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#eef0ff"/><stop offset="1" stop-color="#e3f9fe"/>
+</linearGradient>
+<radialGradient id="nxEmptyGlow" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#a5b4fc" stop-opacity=".65"/><stop offset="1" stop-color="#a5b4fc" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<circle cx="80" cy="62" r="46" fill="url(#nxEmptyGlow)"/>
+<path d="M46 84c-9 0-16-6.6-16-14.8 0-8 6.3-14.4 14.2-14.7C47 43.6 57.5 35 70 35c12.9 0 23.6 9.2 25.4 21.2 7.6.6 13.6 6.6 13.6 14.2 0 7.9-6.6 14.2-14.8 14.2H46Z"
+fill="url(#nxEmptyB)" stroke="url(#nxEmptyA)" stroke-width="2" stroke-linejoin="round"/>
+<rect x="56" y="49" width="36" height="29" rx="6" fill="#fff" stroke="url(#nxEmptyA)" stroke-width="2"/>
+<path d="M63 58h22M63 65h16M63 72h10" stroke="#c7d2fe" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M104 62l12 4.5v8.5c0 6.5-4.5 11.4-12 14-7.5-2.6-12-7.5-12-14v-8.5L104 62Z"
+fill="url(#nxEmptyA)"/>
+<path d="M99.5 74.5l3 3 6-6.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M116 34l2.2 5.4 5.4 2.2-5.4 2.2-2.2 5.4-2.2-5.4-5.4-2.2 5.4-2.2 2.2-5.4Z" fill="url(#nxEmptyA)" opacity=".9"/>
+<circle cx="38" cy="44" r="3" fill="#a5b4fc"/>
+</svg>`;
+
+document.getElementById('hero-art').innerHTML = HERO;
+document.getElementById('empty-art').innerHTML = EMPTY;
+</script>
+</body>
+</html>

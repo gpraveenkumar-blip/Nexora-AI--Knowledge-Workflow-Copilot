@@ -1,0 +1,662 @@
+/* ============================================================================
+   NEXORA AI — Streamlit widget skin (v4)
+   Retargeted for Streamlit 1.67, which dropped BaseWeb (`data-baseweb="..."`)
+   and renders React Aria widgets instead. Every rule below targets a
+   `data-testid` that exists in 1.67 and always sets background *and* colour
+   together, so no state can end up white-on-white.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ buttons */
+/* Secondary (default) buttons: solid surface, dark ink, indigo on hover. */
+button[data-testid^="stBaseButton"],
+[data-testid="stDownloadButton"] button,
+.stButton > button,
+.stFormSubmitButton > button,
+.stDownloadButton > button {
+  border-radius: var(--nx-radius-sm);
+  border: 1px solid var(--nx-border-strong) !important;
+  background: var(--nx-surface) !important;
+  color: var(--nx-text) !important;
+  font-weight: 620;
+  font-size: 0.84rem;
+  padding: 0.46rem 0.95rem;
+  box-shadow: var(--nx-shadow-xs);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  min-height: 38px;
+}
+button[data-testid^="stBaseButton"] p,
+[data-testid="stDownloadButton"] button p,
+.stButton > button p,
+.stFormSubmitButton > button p {
+  color: inherit !important;
+  font-weight: inherit;
+}
+/* Hover only touches secondary buttons — never a primary gradient button. */
+button[data-testid^="stBaseButton"]:hover:not(:disabled),
+[data-testid="stDownloadButton"] button:hover:not(:disabled),
+.stButton > button:not([kind="primary"]):not([kind="primaryFormSubmit"]):hover:not(:disabled) {
+  border-color: rgba(99, 102, 241, 0.55) !important;
+  background: var(--nx-surface-2) !important;
+  color: var(--nx-indigo) !important;
+}
+button[data-testid="stBaseButton-secondary"]:active:not(:disabled) {
+  background: var(--nx-surface-3) !important;
+}
+button[data-testid="stBaseButton-secondary"]:disabled,
+button[data-testid="stBaseButton-primary"]:disabled,
+button[data-testid="stBaseButton-primaryFormSubmit"]:disabled,
+.stButton > button:disabled,
+.stFormSubmitButton > button:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+/* Primary buttons: the gradient stays the gradient in every state, and the
+   label stays white — that pairing is what the earlier hover rule broke. */
+button[data-testid="stBaseButton-primary"],
+button[data-testid="stBaseButton-primaryFormSubmit"],
+.stButton > button[kind="primary"],
+.stFormSubmitButton > button[kind="primary"],
+.stFormSubmitButton > button[kind="primaryFormSubmit"] {
+  background-color: #5b4cf6 !important;
+  background-image: var(--nx-grad-btn) !important;
+  border: 1px solid rgba(91, 76, 246, 0.9) !important;
+  color: #ffffff !important;
+  box-shadow: var(--nx-glow) !important;
+}
+button[data-testid="stBaseButton-primary"] p,
+button[data-testid="stBaseButton-primaryFormSubmit"] p,
+.stButton > button[kind="primary"] p,
+.stFormSubmitButton > button[kind="primary"] p {
+  color: #ffffff !important;
+  font-weight: 660;
+}
+button[data-testid="stBaseButton-primary"]:hover:not(:disabled),
+button[data-testid="stBaseButton-primaryFormSubmit"]:hover:not(:disabled),
+.stButton > button[kind="primary"]:hover:not(:disabled),
+.stFormSubmitButton > button[kind="primary"]:hover:not(:disabled) {
+  background-color: #6d5df8 !important;
+  background-image: var(--nx-grad-btn) !important;
+  color: #ffffff !important;
+  filter: brightness(1.08);
+  box-shadow: 0 14px 34px -10px rgba(124, 58, 237, 0.9) !important;
+}
+button[data-testid="stBaseButton-primary"]:active:not(:disabled),
+button[data-testid="stBaseButton-primaryFormSubmit"]:active:not(:disabled) {
+  background-image: var(--nx-grad-btn) !important;
+  color: #ffffff !important;
+  filter: brightness(0.96);
+}
+/* Focus rings must not repaint the fill. */
+button[data-testid^="stBaseButton"]:focus-visible,
+.stButton > button:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.55) !important;
+  outline-offset: 2px;
+}
+button[data-testid^="stBaseButton"]:focus:not(:focus-visible) {
+  outline: none !important;
+}
+/* Icon-only buttons in the app header/toolbar keep their round shape. */
+button[data-testid="stBaseButton-headerNoPadding"],
+button[data-testid="stBaseButton-header"] {
+  min-height: 34px;
+  padding: 0.3rem 0.55rem;
+  background: var(--nx-surface) !important;
+  color: var(--nx-text-soft) !important;
+}
+
+/* ------------------------------------------------------------------- inputs */
+/* Streamlit 1.67: [stTextInputRootElement] is the bordered box, the <input> is
+   [stTextInputField]. Both are styled so text and surface can never disagree. */
+[data-testid="stTextInputRootElement"],
+[data-testid="stNumberInput"] [data-testid="stNumberInputContainer"],
+[data-testid="stTextArea"] > div,
+[data-testid="stDateInput"] > div {
+  background: var(--nx-surface) !important;
+  border: 1px solid var(--nx-border-strong) !important;
+  border-radius: var(--nx-radius-sm) !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+[data-testid="stTextInputRootElement"]:focus-within,
+[data-testid="stNumberInput"] [data-testid="stNumberInputContainer"]:focus-within,
+[data-testid="stTextArea"] > div:focus-within,
+[data-testid="stDateInput"] > div:focus-within {
+  border-color: var(--nx-indigo) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16) !important;
+}
+[data-testid="stTextInputField"],
+[data-testid="stNumberInput"] input,
+[data-testid="stTextArea"] textarea,
+[data-testid="stDateInput"] input,
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--nx-text) !important;
+  -webkit-text-fill-color: var(--nx-text) !important;
+  caret-color: var(--nx-indigo) !important;
+  font-size: 0.87rem !important;
+}
+[data-testid="stTextInputField"]::placeholder,
+[data-testid="stNumberInput"] input::placeholder,
+[data-testid="stTextArea"] textarea::placeholder,
+.stTextInput input::placeholder {
+  color: var(--nx-muted) !important;
+  -webkit-text-fill-color: var(--nx-muted) !important;
+  opacity: 1 !important;
+}
+[data-testid="stTextInputField"]:-webkit-autofill,
+[data-testid="stTextInputField"]:-webkit-autofill:hover,
+[data-testid="stTextInputField"]:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--nx-surface) inset !important;
+  -webkit-text-fill-color: var(--nx-text) !important;
+  caret-color: var(--nx-indigo) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+[data-testid="stTextArea"] textarea { line-height: 1.55; min-height: 88px; }
+
+[data-testid="stTextInput"] button,
+[data-testid="stTextArea"] button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--nx-text-soft) !important;
+  min-height: auto !important;
+}
+[data-testid="stTextInput"] button svg,
+[data-testid="stTextArea"] button svg {
+  fill: var(--nx-text-soft) !important;
+  color: var(--nx-text-soft) !important;
+}
+[data-testid="stTextInput"] button:hover svg { fill: var(--nx-indigo) !important; }
+
+[data-testid="stWidgetLabel"] label,
+[data-testid="stWidgetLabel"] p {
+  font-size: 0.79rem !important;
+  font-weight: 620 !important;
+  color: var(--nx-text-soft) !important;
+  letter-spacing: 0.01em;
+}
+
+/* ------------------------------------------------------ select / combobox */
+[data-testid="stSelectbox"] [role="group"],
+[data-testid="stMultiSelect"] [role="group"] {
+  background: var(--nx-surface) !important;
+  border: 1px solid var(--nx-border-strong) !important;
+  border-radius: var(--nx-radius-sm) !important;
+  min-height: 40px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+[data-testid="stSelectbox"] [role="group"]:focus-within,
+[data-testid="stMultiSelect"] [role="group"]:focus-within {
+  border-color: var(--nx-indigo) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16) !important;
+}
+[data-testid="stSelectbox"] input[role="combobox"],
+[data-testid="stMultiSelect"] input[role="combobox"] {
+  background: transparent !important;
+  color: var(--nx-text) !important;
+  -webkit-text-fill-color: var(--nx-text) !important;
+  font-size: 0.86rem !important;
+}
+[data-testid="stSelectbox"] input[role="combobox"]::placeholder,
+[data-testid="stMultiSelect"] input[role="combobox"]::placeholder {
+  color: var(--nx-muted) !important;
+  -webkit-text-fill-color: var(--nx-muted) !important;
+}
+[data-testid="stSelectbox"] button[aria-label="Open"],
+[data-testid="stMultiSelect"] button[aria-label="Open"] {
+  background: transparent !important;
+  border: none !important;
+  color: var(--nx-text-soft) !important;
+}
+[data-testid="stSelectbox"] button[aria-label="Open"] svg,
+[data-testid="stMultiSelect"] button[aria-label="Open"] svg {
+  fill: var(--nx-text-soft) !important;
+  color: var(--nx-text-soft) !important;
+}
+/* The dropdown itself is portalled, so it is targeted by ARIA role. */
+[role="listbox"],
+[data-testid="stSelectboxVirtualDropdown"] {
+  background: var(--nx-surface) !important;
+  color: var(--nx-text) !important;
+  border: 1px solid var(--nx-border-strong) !important;
+  border-radius: var(--nx-radius-sm) !important;
+  box-shadow: var(--nx-shadow-lg) !important;
+}
+[role="option"] {
+  background: transparent !important;
+  color: var(--nx-text) !important;
+  font-size: 0.85rem !important;
+}
+[role="option"]:hover,
+[role="option"][data-focused="true"],
+[role="option"][aria-selected="true"] {
+  background: var(--nx-surface-3) !important;
+  color: var(--nx-indigo) !important;
+}
+[data-testid="stMultiSelect"] [role="group"] span[data-tag],
+[data-testid="stMultiSelect"] [role="group"] > div > span {
+  background: var(--nx-surface-3) !important;
+  border: 1px solid rgba(99, 102, 241, 0.32) !important;
+  color: var(--nx-text) !important;
+  border-radius: 8px !important;
+}
+
+/* --------------------------------------------------------------------- tabs */
+[data-testid="stTabs"] [role="tablist"] {
+  gap: 0.3rem;
+  border-bottom: 1px solid var(--nx-border);
+  background: transparent;
+}
+[data-testid="stTab"] {
+  border-radius: var(--nx-radius-xs) var(--nx-radius-xs) 0 0;
+  padding: 0.52rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 630;
+  color: var(--nx-text-soft) !important;
+  background: transparent !important;
+  border-bottom: 2.5px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+[data-testid="stTab"] p { color: inherit !important; font-weight: inherit; }
+[data-testid="stTab"]:hover { color: var(--nx-indigo) !important; }
+[data-testid="stTab"][aria-selected="true"],
+[data-testid="stTab"][data-selected="true"] {
+  color: var(--nx-indigo) !important;
+  background: transparent !important;
+  border-bottom: 2.5px solid var(--nx-indigo);
+}
+[data-testid="stTab"] .react-aria-SelectionIndicator { background: transparent !important; }
+[data-testid="stTabPanel"] { padding-top: 0.95rem; }
+
+/* ---------------------------------------------------------------- expander */
+[data-testid="stExpander"] {
+  border: 1px solid var(--nx-border) !important;
+  border-radius: var(--nx-radius-sm);
+  background: var(--nx-surface);
+  box-shadow: var(--nx-shadow-xs);
+  overflow: hidden;
+}
+[data-testid="stExpander"] summary {
+  font-size: 0.83rem;
+  font-weight: 620;
+  color: var(--nx-text-soft) !important;
+  padding: 0.55rem 0.85rem;
+}
+[data-testid="stExpander"] summary p { color: inherit !important; }
+[data-testid="stExpander"] summary:hover { color: var(--nx-indigo) !important; background: var(--nx-surface-2); }
+[data-testid="stExpander"] summary svg { color: var(--nx-muted) !important; fill: var(--nx-muted) !important; }
+[data-testid="stExpanderDetails"] { background: var(--nx-surface); }
+
+/* ------------------------------------------------------------------ tables */
+[data-testid="stDataFrame"] {
+  border-radius: var(--nx-radius-sm);
+  border: 1px solid var(--nx-border);
+  overflow: hidden;
+  box-shadow: var(--nx-shadow-xs);
+  background: var(--nx-surface);
+}
+[data-testid="stDataFrame"] [role="columnheader"] {
+  background: var(--nx-surface-3) !important;
+  color: var(--nx-text-soft) !important;
+  font-weight: 660 !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+[data-testid="stTable"] table { border-radius: var(--nx-radius-sm); overflow: hidden; }
+
+/* --------------------------------------------------------------- file drop */
+[data-testid="stFileUploaderDropzone"] {
+  border: 1.5px dashed rgba(99, 102, 241, 0.38);
+  border-radius: var(--nx-radius);
+  background: var(--nx-surface);
+  padding: 1.35rem 1.1rem;
+  color: var(--nx-text-soft);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+[data-testid="stFileUploaderDropzone"]:hover {
+  border-color: var(--nx-indigo);
+  background: var(--nx-surface-2);
+}
+[data-testid="stFileUploaderDropzone"] button {
+  border-radius: var(--nx-radius-pill) !important;
+  border: 1px solid rgba(99, 102, 241, 0.4) !important;
+  background: var(--nx-surface) !important;
+  color: var(--nx-indigo) !important;
+  font-weight: 660 !important;
+}
+[data-testid="stFileUploaderDropzone"] span,
+[data-testid="stFileUploaderDropzone"] small { color: var(--nx-text-soft) !important; }
+
+/* -------------------------------------------------------------- chat input */
+[data-testid="stChatInput"] {
+  border: 1.5px solid var(--nx-border-strong) !important;
+  border-radius: var(--nx-radius-pill) !important;
+  background: var(--nx-surface) !important;
+  box-shadow: var(--nx-shadow);
+  padding: 0.15rem 0.35rem;
+}
+/* Streamlit paints the inner wrappers with its own (light) surface, which left a
+   white bar behind the dark input in dark mode. Only the outer shell is coloured. */
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] > div > div {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+[data-testid="stChatInputTextArea"],
+[data-testid="stChatInput"] textarea {
+  font-size: 0.88rem !important;
+  color: var(--nx-text) !important;
+  -webkit-text-fill-color: var(--nx-text) !important;
+  caret-color: var(--nx-indigo) !important;
+  background: transparent !important;
+}
+[data-testid="stChatInputTextArea"]::placeholder,
+[data-testid="stChatInput"] textarea::placeholder {
+  color: var(--nx-muted) !important;
+  -webkit-text-fill-color: var(--nx-muted) !important;
+}
+[data-testid="stChatInput"]:focus-within {
+  border-color: var(--nx-indigo) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16), var(--nx-shadow) !important;
+}
+[data-testid="stChatInputSubmitButton"] {
+  background-color: #5b4cf6 !important;
+  background-image: var(--nx-grad-btn) !important;
+  border-radius: 50% !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+[data-testid="stChatInputSubmitButton"] svg { fill: #ffffff !important; color: #ffffff !important; }
+[data-testid="stChatInputSubmitButton"]:disabled {
+  background-image: none !important;
+  background-color: var(--nx-surface-3) !important;
+  opacity: 0.7 !important;
+}
+[data-testid="stChatInputSubmitButton"]:disabled svg { fill: var(--nx-muted) !important; color: var(--nx-muted) !important; }
+[data-testid="stChatMessage"] {
+  background: var(--nx-surface-2);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius-sm);
+  padding: 0.65rem 0.85rem;
+  color: var(--nx-text);
+}
+
+/* --------------------------------------------------------------- progress */
+[data-testid="stProgress"] > div > div { background: var(--nx-surface-3); border-radius: 999px; }
+[data-testid="stProgress"] > div > div > div > div {
+  background-color: #5b4cf6;
+  background-image: var(--nx-grad-btn);
+  border-radius: 999px;
+}
+
+/* ----------------------------------------------------------------- alerts */
+[data-testid="stAlert"] {
+  border-radius: var(--nx-radius-sm);
+  border: 1px solid var(--nx-border);
+  box-shadow: var(--nx-shadow-xs);
+  font-size: 0.84rem;
+  background: var(--nx-surface-2) !important;
+  color: var(--nx-text) !important;
+}
+/* Streamlit paints its own light tint on the inner container, which is what left
+   a pale box behind pale text. The outer element owns the colour. */
+[data-testid="stAlert"] > div,
+[data-testid^="stAlertContent"],
+[data-testid="stAlertContainer"] {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div { color: var(--nx-text) !important; }
+[data-testid="stAlert"] a { color: var(--nx-indigo) !important; }
+
+/* ---------------------------------------------------------------- spinner */
+[data-testid="stSpinner"] { color: var(--nx-indigo); }
+[data-testid="stSpinner"] > div { border-top-color: var(--nx-indigo) !important; }
+
+/* ------------------------------------------------------------- containers */
+[data-testid="stVerticalBlockBorderWrapper"] > div > div { border-radius: var(--nx-radius); }
+
+[data-testid="stMetric"] {
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius);
+  padding: 0.85rem 1rem;
+  box-shadow: var(--nx-shadow-xs);
+}
+[data-testid="stMetricValue"] { font-size: 1.5rem; font-weight: 800; color: var(--nx-text); }
+[data-testid="stMetricLabel"] { font-size: 0.75rem; color: var(--nx-muted); }
+
+/* code blocks */
+.stCode, pre, code { font-family: var(--nx-mono) !important; }
+[data-testid="stCode"] pre,
+[data-testid="stCodeBlock"] pre {
+  border-radius: var(--nx-radius-sm);
+  border: 1px solid var(--nx-border);
+  background: var(--nx-surface-3) !important;
+  color: var(--nx-text) !important;
+}
+
+/* tooltips */
+[data-testid="stTooltipContent"],
+div[role="tooltip"] {
+  background: #0b1533 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  font-size: 0.75rem !important;
+}
+[data-testid="stTooltipContent"] p { color: #ffffff !important; }
+
+/* ------------------------------------------------------------- checkbox */
+[data-testid="stCheckbox"] [data-testid="stWidgetLabel"] p,
+[data-testid="stRadio"] [data-testid="stWidgetLabel"] p,
+[data-testid="stCheckbox"] label p {
+  color: var(--nx-text) !important;
+  font-size: 0.84rem;
+  font-weight: 550;
+}
+[data-testid="stCheckbox"] label,
+[data-testid="stRadio"] label { color: var(--nx-text) !important; }
+
+/* The sidebar rail is dark in both themes, so its own text is light. Only
+   labels and paragraphs are recoloured — never spans, which would repaint the
+   coloured status badges (that is what made "degraded" unreadable). */
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] label p,
+[data-testid="stSidebarNavLink"] p,
+[data-testid="stSidebarNavViewButton"] p,
+[data-testid="stSidebar"] [data-testid="stSidebarNavViewButton"] {
+  color: #e4eafb !important;
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color: #a9b8dc !important; }
+[data-testid="stSidebarNavViewButton"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 10px !important;
+}
+
+/* Sidebar buttons: translucent glass on the dark rail, light label — the same
+   pairing in every state, so a rerun can never leave a white-on-white pill. */
+[data-testid="stSidebar"] button[data-testid^="stBaseButton"],
+[data-testid="stSidebar"] .stButton > button,
+[data-testid="stSidebar"] .stFormSubmitButton > button {
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #eef2ff !important;
+  box-shadow: none !important;
+}
+[data-testid="stSidebar"] button[data-testid^="stBaseButton"] p,
+[data-testid="stSidebar"] .stButton > button p,
+[data-testid="stSidebar"] .stFormSubmitButton > button p {
+  color: #eef2ff !important;
+}
+[data-testid="stSidebar"] button[data-testid^="stBaseButton"]:hover:not(:disabled),
+[data-testid="stSidebar"] .stButton > button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.17) !important;
+  color: #ffffff !important;
+  filter: none;
+}
+
+/* popover triggers (e.g. "Audio clip") are their own button testid */
+[data-testid="stPopover"] button,
+[data-testid="stPopoverButton"],
+button[data-testid*="opover"] {
+  background: var(--nx-surface) !important;
+  border: 1px solid var(--nx-border-strong) !important;
+  color: var(--nx-text) !important;
+  border-radius: var(--nx-radius-sm) !important;
+  box-shadow: var(--nx-shadow-xs);
+}
+[data-testid="stPopover"] button p,
+[data-testid="stPopoverButton"] p,
+button[data-testid*="opover"] p { color: var(--nx-text) !important; }
+[data-testid="stPopover"] button svg,
+button[data-testid*="opover"] svg {
+  color: var(--nx-text-soft) !important;
+  fill: var(--nx-text-soft) !important;
+}
+[data-testid="stPopover"] button:hover:not(:disabled),
+button[data-testid*="opover"]:hover:not(:disabled) {
+  border-color: rgba(99, 102, 241, 0.55) !important;
+  color: var(--nx-indigo) !important;
+}
+
+/* Streamlit's own "Press Enter to submit" hint */
+[data-testid="InputInstructions"],
+[data-testid="InputInstructions"] * {
+  color: var(--nx-muted) !important;
+}
+
+/* --------------------------------------------------------------- popovers */
+[data-testid="stPopoverBody"] {
+  background: var(--nx-surface) !important;
+  border: 1px solid var(--nx-border-strong) !important;
+  border-radius: var(--nx-radius-sm) !important;
+  box-shadow: var(--nx-shadow-lg) !important;
+}
+[data-testid="stPopoverBody"] p,
+[data-testid="stPopoverBody"] span,
+[data-testid="stPopoverBody"] label { color: var(--nx-text) !important; }
+
+/* ------------------------------------------------------------------ slider */
+[data-testid="stSlider"] [role="slider"] {
+  background: var(--nx-indigo) !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+}
+/* The slider's value box is its own input with Streamlit's grey ink. */
+[data-testid="stSlider"] input {
+  background: var(--nx-surface) !important;
+  color: var(--nx-text) !important;
+  -webkit-text-fill-color: var(--nx-text) !important;
+  border: 1px solid var(--nx-border-strong) !important;
+  border-radius: var(--nx-radius-xs) !important;
+  font-weight: 600 !important;
+}
+[data-testid="stSlider"] [data-testid="stTickBar"],
+[data-testid="stSlider"] [data-testid="stTickBarMin"],
+[data-testid="stSlider"] [data-testid="stTickBarMax"] {
+  color: var(--nx-text-soft) !important;
+}
+
+/* sidebar navigation: hide empty material icon slot */
+[data-testid="stSidebarNav"] a [data-testid="stIconMaterial"]:empty { display: none; }
+
+.nx-table-scroll { overflow-x: auto; }
+
+/* responsive breakpoints */
+@media (max-width: 960px) {
+  .nx-hero, div[class*="st-key-nxhero"] { padding: 1.35rem 1.2rem; min-height: 0; }
+  .nx-hero-title { font-size: 1.56rem; }
+  .nx-kpi-value { font-size: 1.38rem; }
+  .nx-topbar { flex-wrap: wrap; }
+}
+
+/* ------------------------------------------- pipeline trace & follow-ups */
+.nx-trace-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-bottom: 0.75rem;
+}
+.nx-trace-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.26rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  background: var(--nx-surface-alt, var(--nx-surface));
+  border: 1px solid var(--nx-border-strong);
+  color: var(--nx-text-soft);
+}
+.nx-trace-pill strong {
+  color: var(--nx-text);
+  font-weight: 640;
+}
+
+.nx-token-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.34rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--nx-radius-sm);
+  border: 1px solid var(--nx-border);
+  background: var(--nx-surface-alt, var(--nx-surface));
+  margin: 0.35rem 0 0.45rem 0;
+}
+.nx-token-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.48rem;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  background: var(--nx-grad-soft);
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  color: var(--nx-text);
+}
+.nx-token-id {
+  font-size: 0.68rem;
+  color: var(--nx-indigo);
+  font-weight: 650;
+}
+
+.nx-rec-head {
+  font-size: 0.82rem;
+  font-weight: 680;
+  color: var(--nx-text);
+  margin: 0.65rem 0 0.12rem 0;
+  letter-spacing: 0.01em;
+}
+.nx-rec-sub {
+  font-size: 0.75rem;
+  color: var(--nx-muted);
+  margin-bottom: 0.48rem;
+}
+
+.nx-dev-card {
+  padding: 0.55rem 0.72rem;
+  border-radius: var(--nx-radius-sm);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.36);
+  margin-bottom: 0.55rem;
+}
+.nx-dev-caption {
+  font-size: 0.71rem;
+  line-height: 1.35;
+  color: rgba(210, 222, 255, 0.72);
+  margin-top: 0.15rem;
+}

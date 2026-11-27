@@ -1,0 +1,49 @@
+# NEXORA AI — backend dependencies (Python 3.10+).
+# Pinned to compatible ranges so a fresh install is reproducible.
+
+# --- web framework
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+python-multipart>=0.0.9
+pydantic>=2.6,<3.0
+pydantic-settings>=2.2,<3.0
+email-validator>=2.1
+
+# --- database
+SQLAlchemy>=2.0,<2.2
+alembic>=1.13,<2.0
+# PostgreSQL driver (required when DATABASE_URL starts with postgresql://)
+psycopg2-binary>=2.9,<3.0
+
+# --- retrieval
+pypdf>=4.0,<7.0
+rank-bm25>=0.2.2
+numpy>=1.26,<3.0
+faiss-cpu>=1.8
+
+# --- HTTP + model providers
+httpx>=0.27,<0.29
+
+# --- security
+PyJWT>=2.8,<3.0
+bcrypt>=4.1,<5.0
+cryptography>=42.0
+
+# --- agent orchestration
+langgraph>=0.2
+
+# --- configuration
+python-dotenv>=1.0
+
+# --- tests and lint (used by CI and `make test`)
+pytest>=8.0,<10.0
+pytest-asyncio>=0.23
+ruff>=0.5
+
+# --- local transformer embeddings
+# Installed with CPU-only torch in Dockerfile to keep image size and build time manageable.
+# To skip local models completely, comment this out and set EMBEDDING_PROVIDER=hashing in .env.
+sentence-transformers>=2.7
+
+# Optional OCR for scanned PDFs:
+#   pip install pymupdf pytesseract pillow
