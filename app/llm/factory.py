@@ -56,7 +56,20 @@ class LLMConfig:
         from app.core.security import mask_secret
 
         return mask_secret(self.api_key)
+def resolve_base_url(spec, base_url: str | None) -> str:
+    """Pick the endpoint for a provider.
 
+    ``LLM_BASE_URL`` is an override for the provider the deployment actually
+    selected (and the only way to point ``custom`` somewhere) — it must not
+    hijack a named vendor. Passing an explicit ``""`` means "no endpoint", which
+    keeps the "custom requires a base URL" guard honest.
+    """
+    if base_url is not None:
+        return base_url
+    active = (settings.llm_provider or "").strip().lower()
+    if spec.requires_base_url or active == spec.name:
+        return settings.llm_base_url or spec.base_url
+    return spec.base_url
 
 def resolve_provider_name(raw: str | None) -> str:
     """``auto`` means "use the configured provider, else the default"."""
@@ -91,7 +104,7 @@ def create_provider(
         spec=spec,
         api_key=api_key,
         model=model or settings.llm_model or spec.default_model,
-        base_url=base_url or settings.llm_base_url or spec.base_url,
+        base_url=resolve_base_url(spec, base_url),
         timeout=timeout or settings.request_timeout,
         max_retries=settings.llm_max_retries if max_retries is None else max_retries,
         backoff=settings.llm_retry_backoff if backoff is None else backoff,
@@ -127,7 +140,7 @@ def provider_summary() -> dict:
         "provider": name,
         "label": spec.label,
         "model": settings.llm_model or spec.default_model,
-        "base_url": settings.llm_base_url or spec.base_url,
+        "base_url": resolve_base_url(spec, None),
         "configured": settings.llm_configured,
         "supports_streaming": spec.supports_streaming,
         "supports_tools": spec.supports_tools,

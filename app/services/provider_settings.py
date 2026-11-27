@@ -22,7 +22,7 @@ from app.core.errors import ValidationError
 from app.core.logging import get_logger
 from app.core.security import mask_secret
 from app.db.models import LLMProviderConfig, User
-from app.llm.factory import LLMConfig, create_provider, resolve_provider_name
+from app.llm.factory import LLMConfig, create_provider, resolve_base_url, resolve_provider_name
 from app.llm.registry import PROVIDERS, get_spec
 
 logger = get_logger(__name__)
@@ -77,7 +77,7 @@ def active_config(db: Session, user: User | None) -> LLMConfig:
             return LLMConfig(
                 provider=row.provider,
                 model=row.model or spec.default_model,
-                base_url=row.base_url or spec.base_url,
+                base_url=resolve_base_url(spec, row.base_url),
                 api_key=key,
                 source="database",
             )
@@ -87,7 +87,7 @@ def active_config(db: Session, user: User | None) -> LLMConfig:
     return LLMConfig(
         provider=provider,
         model=settings.llm_model or spec.default_model,
-        base_url=settings.llm_base_url or spec.base_url,
+        base_url=resolve_base_url(spec, None),
         api_key=settings.llm_api_key,
         source="environment" if settings.llm_api_key else "none",
     )
