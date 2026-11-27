@@ -17,6 +17,10 @@ psycopg2-binary>=2.9,<3.0
 
 # --- retrieval
 pypdf>=4.0,<7.0
+# PyMuPDF: builds the test/sample PDFs and powers the optional OCR path for scanned
+# pages. Ingestion itself only needs pypdf, but the test suite imports it directly,
+# so a clean install without it fails at collection.
+pymupdf>=1.24,<2.0
 rank-bm25>=0.2.2
 numpy>=1.26,<3.0
 faiss-cpu>=1.8
@@ -39,11 +43,18 @@ python-dotenv>=1.0
 pytest>=8.0,<10.0
 pytest-asyncio>=0.23
 ruff>=0.5
-
 # --- local transformer embeddings
 # Installed with CPU-only torch in Dockerfile to keep image size and build time manageable.
 # To skip local models completely, comment this out and set EMBEDDING_PROVIDER=hashing in .env.
 sentence-transformers>=2.7
 
-# Optional OCR for scanned PDFs:
-#   pip install pymupdf pytesseract pillow
+# Optional OCR for scanned PDFs (PyMuPDF is already installed above):
+#   pip install pytesseract pillow
+
+ # --- retrieval
+ pypdf>=4.0,<7.0
++# PyMuPDF: builds the test/sample PDFs and powers the optional OCR path for scanned
++# pages. Ingestion itself only needs pypdf, but the test suite imports it directly,
++# so a clean install without it fails at collection.
++pymupdf>=1.24,<2.0
+ rank-bm25>=0.2.2
