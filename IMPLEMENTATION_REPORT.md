@@ -4,6 +4,24 @@ Build date: 2026-11-25 · Python 3.12 · Linux sandbox (no Docker daemon, no GPU
 
 ---
 
+## Patch 1.2.1 — CI was red on a clean runner
+
+Both failing jobs came from the repository, not from GitHub:
+
+| Job | Cause | Fix |
+|---|---|---|
+| **Lint and tests** | `pymupdf` was imported by `tests/test_api.py` and `tests/test_ingestion.py` (and by `scripts/make_sample_pdf.py`) but was never in `requirements.txt`. It only worked on a machine that happened to have it preinstalled; on a clean runner pytest died at **collection** with `ModuleNotFoundError: No module named 'pymupdf'`, which is why the job stopped after ~2 minutes. | `pymupdf>=1.24,<2.0` added to `requirements.txt` (it also powers the optional OCR path; ingestion itself still only needs pypdf). |
+| **Security checks** | The "no committed secrets" step greps for `sk-` followed by 20+ alphanumerics. A redaction *test fixture* (a fake key of 21 characters after `sk-`) matched it. A false positive, but the check is right to be strict. | The fixture is now `sk-test-not-a-real-credential`: still ≥ 12 characters so `app.core.logging.redact()` redacts it, but the early hyphen keeps it out of the scanner's pattern. The test now also asserts the redaction marker. |
+
+Verified with the CI's own environment (`ENVIRONMENT=test`, `DATABASE_URL=sqlite:///./ci.db`,
+`EMBEDDING_PROVIDER=hashing`, `LLM_API_KEY=ci-dummy-key`) against the archive: `ruff check app
+frontend tests scripts` clean, `pytest -q --maxfail=5` → **345 passed**, `alembic upgrade head` and
+`downgrade base` on a fresh file, the smoke step (`/ready` 200, `/health` 200, register 201), and the
+secret scan now returns nothing. Reproduced the failure first by blocking the import: collection
+died with `ImportError: No module named 'pymupdf'`.
+
+---
+
 ## Release 1.2.0 — visibility fixes and a real voice assistant
 
 Two reported problems: buttons that turned into blank white blocks, white text inside white input

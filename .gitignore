@@ -36,6 +36,5 @@ Thumbs.db
 dist/
 build/
 *.zip
-
-*.bak
-*.db-*
+*.db-shm
+*.db-wal
