@@ -99,11 +99,14 @@ def test_primary_buttons_never_get_a_pale_hover_fill():
 
 
 def test_auth_alerts_are_solid_not_translucent():
+    """The classic card uses a solid light alert with dark red text."""
     from frontend.components import art
 
     css = art.AUTH_CSS
-    assert "st-key-nxauthcard\"] [data-testid=\"stAlert\"] > div" in css
-    assert "background: #4a1122" in css
+    assert 'div[class*="st-key-nxauthcard"] [data-testid="stAlert"]' in css
+    assert "background: #fef2f2" in css
+    assert "color: #991b1b" in css
+    assert "rgba(" not in css.split('[data-testid="stAlert"]')[1].split("}")[0]
 
 
 # ------------------------------------------------------------- voice component
@@ -171,6 +174,41 @@ def test_voice_panel_survives_a_missing_value(monkeypatch):
 
 @pytest.mark.parametrize("page", ["assistant.py", "agents.py"])
 def test_pages_use_the_bidirectional_voice_bar(page: str):
-    source = (FRONTEND / "pages" / page).read_text(encoding="utf-8")
+    source = (FRONTEND / "views" / page).read_text(encoding="utf-8")
     assert "render_voice_assistant" in source
     assert "render_inline_voice_dock" not in source
+
+
+# ------------------------------------------------------------ database startup
+def test_wait_for_database_is_a_noop_for_sqlite():
+    from app.db import database
+
+    assert database.IS_SQLITE
+    database.wait_for_database(timeout=0)   # must not raise or sleep
+
+
+def test_wait_for_database_reports_the_host_instead_of_a_driver_traceback(monkeypatch):
+    """An unreachable host must produce one readable RuntimeError, not a crash loop.
+
+    A stub engine keeps the check independent of whether psycopg2 is installed —
+    the behaviour under test is our retry loop and message, not the driver.
+    """
+
+    import pytest
+
+    from app.db import database
+
+    class _Unreachable:
+        class url:  # noqa: N801 - mimics engine.url
+            host = "nowhere.invalid"
+            port = 5432
+
+        def connect(self):
+            raise RuntimeError('could not translate host name "nowhere.invalid"')
+
+    monkeypatch.setattr(database, "IS_SQLITE", False)
+    monkeypatch.setattr(database, "engine", _Unreachable())
+    with pytest.raises(RuntimeError) as exc:
+        database.wait_for_database(timeout=0.1, interval=0.05)
+    message = str(exc.value)
+    assert "nowhere.invalid" in message and "5432" in message

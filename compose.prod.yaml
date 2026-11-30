@@ -1,0 +1,89 @@
+# NEXORA AI — production stack
+#
+#   cp .env.example .env      # then set JWT_SECRET_KEY, POSTGRES_PASSWORD, LLM_API_KEY
+#   docker compose -f compose.prod.yaml up -d --build
+#
+# Differences from the demo compose.yaml:
+#   * .env is required — no default secrets
+#   * CPU PyTorch is installed and sentence-transformers embeddings are the default
+#   * ENVIRONMENT=production (runtime checks refuse weak configuration)
+#   * database and storage are persistent volumes, no host port for Postgres
+#   * extractive fallback is off: no key means a clear 503, never a fabricated answer
+
+name: nexora
+
+services:
+
+  db:
+    image: postgres:16-alpine
+    env_file: .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-nexora}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB:-nexora}"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: always
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_EMBEDDER: "true"
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-nexora}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-sentence_transformers}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      ALLOW_EXTRACTIVE_FALLBACK: "false"
+      STORAGE_DIR: /app/storage
+      UPLOAD_DIR: /app/storage/uploads
+      INDEX_DIR: /app/storage/index
+      TRACE_DIR: /app/storage/traces
+      EMBEDDING_CACHE_DIR: /app/storage/cache/embeddings
+      HF_HOME: /app/storage/cache/huggingface
+      SENTENCE_TRANSFORMERS_HOME: /app/storage/cache/huggingface
+      HF_HUB_CACHE: /app/storage/cache/huggingface/hub
+    # Lets the container reach a model server on your host (Ollama, LM Studio,
+    # llama.cpp) as host.docker.internal. Docker Desktop provides this name
+    # already; the mapping makes it work on Linux too.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    volumes:
+      - nexora_storage:/app/storage
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/v1/ready"]
+      interval: 30s
+      timeout: 5s
+      start_period: 180s
+      retries: 5
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      API_URL: http://backend:8000/api/v1
+    ports:
+      - "8501:8501"
+    restart: always
+
+volumes:
+  postgres_data:
+  nexora_storage:

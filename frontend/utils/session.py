@@ -49,6 +49,19 @@ def sign_out() -> None:
     st.session_state["_nx_nav_jumping"] = False
 
 
+def ensure_session() -> None:
+    """Initialise defaults for a page that Streamlit ran on its own.
+
+    ``st.navigation`` normally runs ``app.py`` first, but a direct URL hit can
+    execute a page module with no session state. Without this guard the page
+    raises AttributeError instead of asking the user to sign in.
+    """
+    init_state()
+    if not is_authenticated():
+        st.info("Please sign in to open this page.", icon="🔒")
+        st.stop()
+
+
 def is_authenticated() -> bool:
     return bool(st.session_state.get("token"))
 

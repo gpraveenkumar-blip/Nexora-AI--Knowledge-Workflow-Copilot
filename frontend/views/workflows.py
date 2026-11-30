@@ -13,6 +13,7 @@ from frontend.services import document_service, workflow_service
 from frontend.utils.context import api, user
 from frontend.utils.error_handler import show_error
 from frontend.utils.formatters import timestamp
+from frontend.utils.session import ensure_session
 
 TEMPLATES = {
     "Document Review Workflow": "Read the attached documents, summarise the obligations and propose "
@@ -128,6 +129,7 @@ def _detail_panel(payload: dict) -> None:
 
 
 def render() -> None:
+    ensure_session()
     client, account = api(), user()
     top_bar(client, account)
     page_header("Workflows", "Multi-step plans that pause for human approval before anything runs.",

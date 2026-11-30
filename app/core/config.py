@@ -56,7 +56,7 @@ class Settings(BaseSettings):
 
     # ------------------------------------------------------------------ app
     app_name: str = "NEXORA AI"
-    app_version: str = "1.2.0"
+    app_version: str = "1.3.3"
     app_description: str = "Intelligent Knowledge & Workflow Copilot"
     environment: str = "development"
     debug: bool = False
@@ -76,6 +76,9 @@ class Settings(BaseSettings):
     db_pool_size: int = 10
     db_max_overflow: int = 20
     db_pool_recycle: int = 1800
+    # Containers start in parallel; the API usually comes up before PostgreSQL
+    # accepts connections. Wait this long before treating the database as down.
+    db_wait_seconds: float = 60.0
     db_echo: bool = False
 
     # ---------------------------------------------------------------- auth

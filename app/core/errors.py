@@ -98,6 +98,12 @@ class LLMEmptyResponseError(LLMError):
     code = "llm_empty_response"
 
 
+class LLMReasoningBudgetError(LLMEmptyResponseError):
+    """Empty content because the model spent its whole budget on reasoning."""
+
+    code = "llm_reasoning_budget"
+
+
 class IngestionError(NexoraError):
     status_code = HTTP_422
     code = "ingestion_error"

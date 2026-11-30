@@ -27,6 +27,7 @@ from app.core.errors import (
     LLMEmptyResponseError,
     LLMError,
     LLMRateLimitError,
+    LLMReasoningBudgetError,
     LLMTimeoutError,
     ValidationError,
 )
@@ -45,6 +46,12 @@ from app.llm.schemas import (
 logger = get_logger(__name__)
 
 RETRYABLE_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}
+
+
+# Budget for the "Test connection" probe. 16 tokens was enough for a plain chat
+# model, but a reasoning model (Sarvam-105B, o-series, R1) spends the whole
+# budget thinking and returns empty content — which looked like a broken key.
+PROBE_MAX_TOKENS = 256
 
 
 class BaseLLMProvider(ABC):
@@ -183,9 +190,10 @@ class BaseLLMProvider(ABC):
                     attempt += 1
                     continue
                 raise LLMError(
-                    f"Could not reach {self.spec.label}: {type(exc).__name__}. "
-                    "Check the base URL and outbound network access.",
-                    details={"provider": self.name},
+                    f"Could not reach {self.spec.label} at {self.base_url}: "
+                    f"{type(exc).__name__} — {_connect_reason(exc)}.",
+                    details={"provider": self.name, "base_url": self.base_url,
+                             "error": type(exc).__name__},
                 ) from exc
 
         raise LLMError(
@@ -281,7 +289,7 @@ class BaseLLMProvider(ABC):
                     messages=[Message(role="user", content="Reply with the single word: ok")],
                     model=self.model,
                     temperature=0.0,
-                    max_tokens=16,
+                    max_tokens=PROBE_MAX_TOKENS,
                 )
             )
         except LLMError as exc:
@@ -294,25 +302,57 @@ class BaseLLMProvider(ABC):
                 error_code=exc.code,
             )
         latency = (time.perf_counter() - started) * 1000
+        text = response.text.strip()
+        if text:
+            return ProviderTestResult(
+                ok=True, provider=self.name, model=response.model,
+                latency_ms=latency, message="Connection successful", sample=text[:120],
+            )
+        truncated = response.finish_reason in ("length", "max_tokens", "MAX_TOKENS")
+        message = (
+            f"The key works, but {self.spec.label} returned no text: the model used the "
+            f"whole {PROBE_MAX_TOKENS}-token probe on reasoning. Raise MAX_OUTPUT_TOKENS "
+            "for chat, or pick a non-reasoning model."
+            if truncated else
+            "Provider returned an empty response"
+        )
         return ProviderTestResult(
-            ok=bool(response.text.strip()),
-            provider=self.name,
-            model=response.model,
-            latency_ms=latency,
-            message="Connection successful" if response.text.strip() else "Provider returned an empty response",
-            error_code="" if response.text.strip() else "llm_empty_response",
-            sample=response.text.strip()[:120],
+            ok=False, provider=self.name, model=response.model, latency_ms=latency,
+            message=message, error_code="llm_reasoning_budget" if truncated else "llm_empty_response",
         )
 
     # ------------------------------------------------------------- helpers
-    def require_text(self, text: str) -> str:
+    def require_text(self, text: str, finish_reason: str = "stop") -> str:
         if not text or not text.strip():
+            if finish_reason in ("length", "max_tokens", "MAX_TOKENS"):
+                raise LLMReasoningBudgetError(
+                    f"{self.spec.label} returned no text: the model used its whole output "
+                    "budget on reasoning before answering. Raise MAX_OUTPUT_TOKENS, or use "
+                    "a non-reasoning model for this provider.",
+                    details={"provider": self.name, "model": self.model,
+                             "finish_reason": finish_reason},
+                )
             raise LLMEmptyResponseError(
                 f"{self.spec.label} returned an empty response. "
                 "Try another model, or raise MAX_OUTPUT_TOKENS.",
                 details={"provider": self.name, "model": self.model},
             )
         return text.strip()
+
+
+def _connect_reason(exc: Exception) -> str:
+    """Turn a transport exception into the one sentence a user can act on."""
+    text = str(exc).lower()
+    if isinstance(exc, httpx.ConnectTimeout) or "timed out" in text:
+        return "the connection timed out — wrong port, or a firewall is dropping it"
+    if "name or service not known" in text or "nodename nor servname" in text \
+            or "temporary failure in name resolution" in text:
+        return "the hostname does not resolve — check the base URL for a typo"
+    if "connection refused" in text or "connect call failed" in text:
+        return "the port is closed — is the server running, and bound to 0.0.0.0?"
+    if "certificate" in text or "ssl" in text:
+        return "TLS failed — the URL scheme or certificate is wrong"
+    return "check the base URL, the port, and that the container can reach it"
 
 
 def _extract_error_message(body: str) -> str:

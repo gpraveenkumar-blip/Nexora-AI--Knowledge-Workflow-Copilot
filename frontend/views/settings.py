@@ -15,6 +15,7 @@ from frontend.services import auth_service, settings_service
 from frontend.utils.context import api, user
 from frontend.utils.error_handler import show_error
 from frontend.utils.formatters import ms, timestamp
+from frontend.utils.session import ensure_session
 
 _PROVIDER_BADGE = {
     "groq": ("G", "rose"),
@@ -551,6 +552,7 @@ def _render_user_account(client, account: dict) -> None:
 
 
 def render() -> None:
+    ensure_session()
     client, account = api(), user()
     top_bar(client, account)
     is_admin = (account.get("role") or "").lower() == "admin"

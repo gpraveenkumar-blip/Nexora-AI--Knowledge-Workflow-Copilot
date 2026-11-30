@@ -11,19 +11,13 @@ import streamlit as st
 
 # Canonical mapping from st.Page url_path -> (page_file, display_title)
 PAGE_REGISTRY: dict[str, tuple[str, str]] = {
-    "dashboard": ("pages/overview.py", "Dashboard"),
-    "assistant": ("pages/assistant.py", "AI Assistant"),
-    "knowledge-base": ("pages/knowledge_base.py", "Knowledge Base"),
-    "search": ("pages/search_explorer.py", "Search Explorer"),
-    "agents": ("pages/agents.py", "AI Agents"),
-    "workflows": ("pages/workflows.py", "Workflows"),
-    "approvals": ("pages/approvals.py", "Approvals"),
-    "tools": ("pages/tool_registry.py", "Tool Registry"),
-    "activity": ("pages/activity.py", "Activity History"),
-    "evals": ("pages/evaluations.py", "Evaluations"),
-    "observability": ("pages/observability.py", "Pipeline Trace & Observability"),
-    "settings": ("pages/settings.py", "Settings"),
-    "help": ("pages/help_page.py", "Help & Documentation"),
+    "dashboard": ("views/overview.py", "Dashboard"),
+    "assistant": ("views/assistant.py", "AI Assistant"),
+    "knowledge-base": ("views/knowledge_base.py", "Knowledge Base"),
+    "agents": ("views/agents.py", "AI Agents"),
+    "workflows": ("views/workflows.py", "Workflows"),
+    "settings": ("views/settings.py", "Settings"),
+    "help": ("views/help_page.py", "Help & Documentation"),
 }
 
 PATH_TO_TITLE: dict[str, str] = dict(PAGE_REGISTRY.values())

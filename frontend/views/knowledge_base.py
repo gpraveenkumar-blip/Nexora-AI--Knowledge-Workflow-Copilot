@@ -12,6 +12,7 @@ from frontend.services import document_service
 from frontend.utils.context import api, user
 from frontend.utils.error_handler import show_error
 from frontend.utils.formatters import bytes_human, human_int, timestamp
+from frontend.utils.session import ensure_session
 
 
 def _upload_panel(client) -> None:
@@ -107,6 +108,7 @@ def _document_preview_and_actions(client, documents: list[dict]) -> None:
 
 
 def render() -> None:
+    ensure_session()
     client, account = api(), user()
     top_bar(client, account)
     page_header("Knowledge Base", "Manage your PDFs, inspect indexing status and preview pages.",

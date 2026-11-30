@@ -27,7 +27,7 @@ frontend/
 │   ├── status_badges.py  one status → one colour, everywhere
 │   └── metric_cards.py   compatibility shim → layout.kpi_row
 ├── services/             transport + one module per domain
-├── pages/                13 pages
+├── views/                7 pages
 └── utils/                formatters, session, error handling, per-run context
 ```
 
@@ -122,19 +122,19 @@ Every number on every page comes from an endpoint. Two conventions make that vis
 
 ## Global search
 
-The top-bar search is wired: typing sets a hand-off key, switches to the Search Explorer and runs
+The top-bar search is wired: typing sets a hand-off key, switches to the Knowledge Base and runs
 retrieval automatically. The query is passed through a private key (`_nx_pending_search`) and
 consumed *before* the target widget is created — writing another page's widget key directly is
 forbidden by Streamlit once that widget exists in the run.
 
 ## Testing
 
-* `tests/test_frontend.py` — runs all 13 pages headlessly (`AppTest`) with the HTTP client routed
+* `tests/test_frontend.py` — runs every page headlessly (`AppTest`) with the HTTP client routed
   into a real FastAPI `TestClient`. A renamed field or a broken page fails a test.
 * `tests/test_design_system.py` — 107 tests: every token exists, both themes defined, the required
   CSS rules are present (sidebar gradient, active nav pill, hero/panel/quick-action containers,
   KPI, feed, badges, hidden Streamlit header), every icon renders, components emit the classes the
-  CSS targets, all 13 pages use the shared shell, and no page hardcodes a colour or injects CSS.
+  CSS targets, every page uses the shared shell, and no page hardcodes a colour or injects CSS.
 
 ## Viewing the design without the backend
 

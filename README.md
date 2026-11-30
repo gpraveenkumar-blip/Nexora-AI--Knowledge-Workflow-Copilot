@@ -29,7 +29,32 @@ message.
 
 ---
 
-## Quick start (5 minutes)
+## Quick start — Docker (one command, nothing to configure)
+
+```bash
+docker compose up --build
+```
+
+Then open <http://localhost:8501> and sign in with the demo admin created on first start:
+
+```
+owner@nexora.local  /  AdminPassword123
+```
+
+* API docs: <http://localhost:8000/docs>
+* No `.env` needed — every value has a working default.
+* Embeddings run on the hashing fallback and answers come from the extractive path until you add
+  a provider key in **Settings**. Add one and answers switch to the LLM automatically.
+
+For a real deployment use the production stack instead (Postgres, sentence-transformers
+embeddings, no default secrets):
+
+```bash
+cp .env.example .env      # set JWT_SECRET_KEY, POSTGRES_PASSWORD, LLM_API_KEY
+docker compose -f compose.prod.yaml up -d --build
+```
+
+## Quick start — without Docker (5 minutes)
 
 ```bash
 # 1. install
@@ -96,7 +121,7 @@ backoff and error translation (`401 → "provider rejected the key"`, `429 → r
 ## Architecture
 
 ```
-Streamlit (13 pages)  ──HTTP/JWT──▶  FastAPI
+Streamlit (7 pages)  ──HTTP/JWT──▶  FastAPI
                                       │
         ┌─────────────────────────────┼─────────────────────────────┐
         │                             │                             │
@@ -125,10 +150,13 @@ Full detail: [docs/architecture.md](docs/architecture.md).
 
 ---
 
-## The 13 pages
+## The 7 pages
 
-Overview · AI Assistant · Knowledge Base · Search Explorer · AI Agents · Workflows · Approvals ·
-Tool Registry · Activity History · Evaluations · Observability · Settings · Help & Documentation.
+Dashboard · AI Assistant · Knowledge Base · AI Agents · Workflows · Settings · Help & Documentation.
+
+The UI is deliberately plain: white surfaces, grey hairlines, one blue accent, no gradients. The
+product is the API — 62 operations behind those seven screens, with evaluation, observability,
+tool registry and audit endpoints callable directly (see `/docs`).
 
 **Talking to it.** The AI Assistant and AI Agents pages carry a voice bar: press
 **Speak to ask**, talk, and the transcript is sent as the question the moment the browser finishes

@@ -4,6 +4,86 @@ Build date: 2026-11-25 · Python 3.12 · Linux sandbox (no Docker daemon, no GPU
 
 ---
 
+## Patch 1.3.3 — "ConnectError" now says which URL and why
+
+A custom OpenAI-compatible provider failed with *"Could not reach Custom (OpenAI-compatible):
+ConnectError. Check the base URL and outbound network access."* — which does not say **which** URL,
+or whether the name failed to resolve, the port was closed, or TLS broke.
+
+The message now names the base URL and translates the transport error into one actionable sentence
+(hostname does not resolve / port closed / connection timed out / TLS failed). Covered by a test that
+raises `httpx.ConnectError` for a typo'd host and asserts both the URL and the reason appear.
+
+---
+
+## Patch 1.3.2 — "Test connection" blamed the key for a reasoning model
+
+A user saved a Sarvam key, pressed **Test connection** and got *"Sarvam AI returned an empty
+response. Try another model, or raise MAX_OUTPUT_TOKENS."* The key was fine.
+
+The probe sent `max_tokens=16` and asked for one word. `sarvam-105b` is a reasoning model: it spends
+the whole budget thinking and returns empty content, so a healthy key looked broken. Any reasoning
+model does this — o-series, R1, Gemini thinking.
+
+`test_connection` now sends `PROBE_MAX_TOKENS` (256), and an empty reply that ended on
+`finish_reason=length` raises `LLMReasoningBudgetError` with a message that says the key works and
+names the real cause. Both adapters pass their finish reason (`openai_compatible`, `gemini`).
+Covered by two tests: the probe asks for at least 128 tokens, and a truncated empty reply reports
+`llm_reasoning_budget` instead of `llm_empty_response`.
+
+---
+
+## Patch 1.3.1 — a database that is not there yet is not a crash loop
+
+A user's first `docker compose up` produced a wall of `psycopg2.OperationalError: could not
+translate host name "db"` and an endless `exited with code 1 (restarting)`.
+
+Two things were wrong. The container race is real: the API and PostgreSQL start together, so the
+first connection attempt can land before the server exists. And the failure was unreadable — a
+driver traceback never names the host or what to check.
+
+`app/db/database.py:wait_for_database()` now retries for `DB_WAIT_SECONDS` (default 60) and then
+raises one line: `database unreachable at db:5432 after 60s`, with a log message naming the host,
+the port and the command to run. SQLite returns immediately, so development and tests are
+unaffected. Verified against an unreachable host: one ERROR line and a clean RuntimeError instead
+of a traceback storm.
+
+---
+
+## Release 1.3.0 — classic UI, seven pages, one-command Docker
+
+The brief: 80% backend / 20% frontend, a plain classic interface, and a Docker run that works on a
+first clone.
+
+**Frontend reduced to seven pages.** Dashboard, AI Assistant, Knowledge Base, AI Agents, Workflows,
+Settings, Help. Approvals, Search Explorer, Tool Registry, Evaluations, Observability and Activity
+History were removed as screens; their endpoints are unchanged and documented in `/docs`, which is
+where a backend-first product should expose them. Approvals now happen inline on Workflows.
+
+**Design system rewritten, not re-tinted.** The widget skin was already token-driven, so the change
+is mostly the token block plus three sections: the dark navy sidebar became a white rail with grey
+hairlines and one blue active item; the luminous gradient hero became a plain bordered header; and
+the cosmic sign-in backdrop became a white card. Every gradient was flattened — 28 in `theme.css`,
+13 SVG gradients in `art.py`, and the dark-theme palette replaced with neutral greys.
+
+**Two real bugs found while doing it.** (1) Streamlit kept auto-detecting `frontend/pages/` as a
+multipage app, so its file-name navigation appeared alongside `st.navigation` and a direct URL hit
+ran a page module with no session — that page then raised `AttributeError` on `session_state`.
+Renaming the folder to `frontend/views/` removed the fallback entirely, and every page now calls
+`ensure_session()` so a signed-out visitor gets "Please sign in" instead of a stack trace.
+(2) The top-bar provider pill overflowed into the search box; the column ratios and the label were
+rebalanced.
+
+**Docker is now one command.** `compose.yaml` needs no `.env` (defaults for every value, hashing
+embeddings, demo admin bootstrapped, extractive fallback on) and `compose.prod.yaml` is the strict
+production stack. The backend image takes `INSTALL_EMBEDDER=false`, which skips the ~2.5 GB PyTorch
+install for the demo — a ~400 MB image instead of ~3 GB. `make up`, `make prod`, `make down`.
+
+Verified: `pytest` (345 tests, incl. every page rendered headlessly), a real browser run of all seven
+pages with a WCAG contrast audit returning zero issues, and both compose files parsing.
+
+---
+
 ## Patch 1.2.1 — CI was red on a clean runner
 
 Both failing jobs came from the repository, not from GitHub:

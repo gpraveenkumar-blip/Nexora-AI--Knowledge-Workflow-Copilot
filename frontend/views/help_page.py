@@ -9,16 +9,15 @@ from frontend.components.layout import panel
 from frontend.components.states import alert, page_header
 from frontend.config import API_BASE_URL
 from frontend.utils.context import api, user
+from frontend.utils.session import ensure_session
 
 CAPABILITIES = [
-    ("AI Assistant", "Grounded chat with page-level citations", "brain", "pages/assistant.py"),
-    ("Knowledge Base", "PDF ingestion, chunking & FAISS indexing", "book", "pages/knowledge_base.py"),
-    ("AI Agents", "Tool-calling agents with permission traces", "zap", "pages/agents.py"),
-    ("Workflows", "Human-approved multi-step automation", "workflow", "pages/workflows.py"),
-    ("Secure & Private", "JWT auth, ownership & encrypted keys", "lock", "pages/settings.py"),
-    ("Evaluations", "Measured Recall@K, MRR & refusal gates", "chart", "pages/evaluations.py"),
-    ("Observability", "Live token, latency & cost telemetry", "eye", "pages/observability.py"),
-    ("Settings", "9 external LLM providers & RAG tuning", "settings", "pages/settings.py"),
+    ("AI Assistant", "Grounded chat with page-level citations", "brain", "views/assistant.py"),
+    ("Knowledge Base", "PDF ingestion, chunking & FAISS indexing", "book", "views/knowledge_base.py"),
+    ("AI Agents", "Tool-calling agents with permission traces", "zap", "views/agents.py"),
+    ("Workflows", "Human-approved multi-step automation", "workflow", "views/workflows.py"),
+    ("Secure & Private", "JWT auth, ownership & encrypted keys", "lock", "views/settings.py"),
+    ("Settings", "8 external LLM providers & RAG tuning", "settings", "views/settings.py"),
 ]
 
 OVERVIEW = """
@@ -122,12 +121,12 @@ def _capabilities_showcase(*, is_admin: bool = True) -> None:
         visible = list(CAPABILITIES)
     else:
         visible = [
-            ("AI Assistant", "Grounded chat with page-level citations", "brain", "pages/assistant.py"),
-            ("Knowledge Base", "PDF upload, indexing & document previews", "book", "pages/knowledge_base.py"),
-            ("AI Agents", "Specialized document & planning agents", "zap", "pages/agents.py"),
-            ("Workflows", "Human-approved multi-step automation", "workflow", "pages/workflows.py"),
-            ("Approvals", "Review and approve plans before execution", "shield", "pages/approvals.py"),
-            ("Account & Profile", "Display name, password & light/dark theme", "users", "pages/settings.py"),
+            ("AI Assistant", "Grounded chat with page-level citations", "brain", "views/assistant.py"),
+            ("Knowledge Base", "PDF upload, indexing & document previews", "book", "views/knowledge_base.py"),
+            ("AI Agents", "Specialized document & planning agents", "zap", "views/agents.py"),
+            ("Workflows", "Human-approved multi-step automation", "workflow", "views/workflows.py"),
+            ("Evaluations & Traces", "Quality gates and pipeline telemetry, via the API", "chart", "views/help_page.py"),
+            ("Account & Profile", "Display name, password & light/dark theme", "users", "views/settings.py"),
         ]
     cols_count = 4 if len(visible) >= 8 else 3
     tiles_html = []
@@ -151,10 +150,10 @@ def _capabilities_showcase(*, is_admin: bool = True) -> None:
                   <div class="nx-brand-mark" style="width:46px;height:46px;flex:0 0 46px">{art.logo(46)}</div>
                   <div>
                     <div class="nx-brand-name" style="font-size:1.3rem">NEXORA <em>AI</em></div>
-                    <div style="color:rgba(210,222,255,.72);font-size:.82rem">Smarter. Faster. Together.</div>
+                    <div style="color:#6b7280;font-size:.82rem">Smarter. Faster. Together.</div>
                   </div>
                 </div>
-                <span class="nx-badge nx-badge--cyan">13 Live Modules · FastAPI + RAG + LangGraph</span>
+                <span class="nx-badge nx-badge--info">7 pages · 62 API operations · FastAPI + RAG + LangGraph</span>
               </div>
               {grid_rows}
             </div>""",
@@ -163,6 +162,7 @@ def _capabilities_showcase(*, is_admin: bool = True) -> None:
 
 
 def render() -> None:
+    ensure_session()
     client, account = api(), user()
     top_bar(client, account)
     page_header("Help & Documentation", "Explore NEXORA AI capabilities, architecture and API reference.",

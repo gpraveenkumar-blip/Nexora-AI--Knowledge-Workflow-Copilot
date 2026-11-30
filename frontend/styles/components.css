@@ -465,9 +465,9 @@ div[role="tooltip"] {
 [data-testid="stCheckbox"] label,
 [data-testid="stRadio"] label { color: var(--nx-text) !important; }
 
-/* The sidebar rail is dark in both themes, so its own text is light. Only
+/* The sidebar rail is white in both themes, so its text is dark ink. Only
    labels and paragraphs are recoloured — never spans, which would repaint the
-   coloured status badges (that is what made "degraded" unreadable). */
+   coloured status badges. */
 [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
@@ -475,35 +475,35 @@ div[role="tooltip"] {
 [data-testid="stSidebarNavLink"] p,
 [data-testid="stSidebarNavViewButton"] p,
 [data-testid="stSidebar"] [data-testid="stSidebarNavViewButton"] {
-  color: #e4eafb !important;
+  color: var(--nx-text-soft) !important;
 }
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color: #a9b8dc !important; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color: var(--nx-muted) !important; }
 [data-testid="stSidebarNavViewButton"] {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-radius: 10px !important;
+  background: var(--nx-surface) !important;
+  border: 1px solid var(--nx-border) !important;
+  border-radius: var(--nx-radius-xs) !important;
 }
 
-/* Sidebar buttons: translucent glass on the dark rail, light label — the same
-   pairing in every state, so a rerun can never leave a white-on-white pill. */
+/* Sidebar buttons: outlined on white, dark label — the same pairing in every
+   state, so a rerun can never leave a white-on-white pill. */
 [data-testid="stSidebar"] button[data-testid^="stBaseButton"],
 [data-testid="stSidebar"] .stButton > button,
 [data-testid="stSidebar"] .stFormSubmitButton > button {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: var(--nx-surface) !important;
   background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  color: #eef2ff !important;
+  border: 1px solid var(--nx-border-strong) !important;
+  color: var(--nx-text) !important;
   box-shadow: none !important;
 }
 [data-testid="stSidebar"] button[data-testid^="stBaseButton"] p,
 [data-testid="stSidebar"] .stButton > button p,
 [data-testid="stSidebar"] .stFormSubmitButton > button p {
-  color: #eef2ff !important;
+  color: var(--nx-text) !important;
 }
 [data-testid="stSidebar"] button[data-testid^="stBaseButton"]:hover:not(:disabled),
 [data-testid="stSidebar"] .stButton > button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.17) !important;
-  color: #ffffff !important;
+  background: var(--nx-surface-3) !important;
+  color: var(--nx-text) !important;
   filter: none;
 }
 
@@ -650,13 +650,13 @@ button[data-testid*="opover"]:hover:not(:disabled) {
 .nx-dev-card {
   padding: 0.55rem 0.72rem;
   border-radius: var(--nx-radius-sm);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(15, 23, 42, 0.36);
+  border: 1px solid var(--nx-border);
+  background: var(--nx-surface-2);
   margin-bottom: 0.55rem;
 }
 .nx-dev-caption {
   font-size: 0.71rem;
   line-height: 1.35;
-  color: rgba(210, 222, 255, 0.72);
+  color: var(--nx-muted);
   margin-top: 0.15rem;
 }

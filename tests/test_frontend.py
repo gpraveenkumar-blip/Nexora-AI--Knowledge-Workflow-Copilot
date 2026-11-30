@@ -137,22 +137,15 @@ def test_overview_shows_real_metrics(rendered):
 
 
 def test_knowledge_base_renders_uploader_and_empty_state(rendered):
-    app = rendered("pages/knowledge_base.py")
+    app = rendered("views/knowledge_base.py")
     assert not app.exception
     text = _all_text(app)
     assert "Knowledge Base" in text
     assert app.get("file_uploader") or "Upload" in text
 
 
-def test_search_explorer_explains_retrieval_without_documents(rendered):
-    app = rendered("pages/search_explorer.py")
-    assert not app.exception
-    text = _all_text(app)
-    assert "Search Explorer" in text
-
-
 def test_agents_page_lists_agents(rendered):
-    app = rendered("pages/agents.py")
+    app = rendered("views/agents.py")
     assert not app.exception
     text = _all_text(app)
     assert "AI Agents" in text
@@ -160,55 +153,15 @@ def test_agents_page_lists_agents(rendered):
 
 
 def test_workflows_page_renders_template_selector(rendered):
-    app = rendered("pages/workflows.py")
+    app = rendered("views/workflows.py")
     assert not app.exception
     text = _all_text(app)
     assert "Workflows" in text
     assert app.selectbox
 
 
-def test_approvals_page_renders(rendered):
-    app = rendered("pages/approvals.py")
-    assert not app.exception
-    text = _all_text(app)
-    assert "Approvals" in text
-    assert "Nothing to approve" in text or "Waiting for review" in text
-
-
-def test_tool_registry_lists_every_tool(rendered):
-    app = rendered("pages/tool_registry.py")
-    assert not app.exception
-    text = _all_text(app)
-    for tool in ("calculator", "search_documents", "create_task"):
-        assert tool in text
-    assert "low risk" in text.lower() or "Low risk" in text
-
-
-def test_activity_page_renders_events(rendered):
-    app = rendered("pages/activity.py")
-    assert not app.exception
-    text = _all_text(app)
-    assert "Activity History" in text
-
-
-def test_evaluations_page_shows_dataset_and_run_control(rendered):
-    app = rendered("pages/evaluations.py")
-    assert not app.exception
-    text = _all_text(app)
-    assert "Evaluations" in text
-    assert "Cases" in text
-
-
-def test_observability_page_renders_metrics(rendered):
-    app = rendered("pages/observability.py")
-    assert not app.exception
-    text = _all_text(app)
-    assert "Observability" in text
-    assert "Requests" in text
-
-
 def test_settings_page_lists_providers_and_hides_keys(rendered, backend):
-    app = rendered("pages/settings.py")
+    app = rendered("views/settings.py")
     assert not app.exception
     text = _all_text(app)
     assert "Settings" in text
@@ -218,7 +171,7 @@ def test_settings_page_lists_providers_and_hides_keys(rendered, backend):
 
 
 def test_help_page_documents_the_api(rendered):
-    app = rendered("pages/help_page.py")
+    app = rendered("views/help_page.py")
     assert not app.exception
     text = _all_text(app)
     assert "Help & Documentation" in text
@@ -226,8 +179,20 @@ def test_help_page_documents_the_api(rendered):
 
 
 def test_assistant_page_renders_chat_surface(rendered):
-    app = rendered("pages/assistant.py")
+    app = rendered("views/assistant.py")
     assert not app.exception
     text = _all_text(app)
     assert "AI Assistant" in text
     assert "Ask your first question" in text or app.chat_input
+
+
+def test_navigation_ships_exactly_seven_pages(rendered):
+    """The product ships a seven-page workspace; nothing else is registered."""
+    app = rendered("views/overview.py")
+    assert not app.exception
+    from frontend.utils.navigation import PAGE_REGISTRY
+
+    assert set(PAGE_REGISTRY) == {
+        "dashboard", "assistant", "knowledge-base", "agents", "workflows",
+        "settings", "help",
+    }

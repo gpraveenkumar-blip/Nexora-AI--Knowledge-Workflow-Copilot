@@ -22,6 +22,7 @@ from frontend.services import chat_service, document_service
 from frontend.utils.context import api, user
 from frontend.utils.error_handler import show_error
 from frontend.utils.formatters import ms
+from frontend.utils.session import ensure_session
 
 SUGGESTIONS = [
     ("Summarise this document", "Summarise the attached documents in five bullet points."),
@@ -208,6 +209,7 @@ def _stream_answer(client, question: str, conversation_id, document_ids, top_k) 
 
 
 def render() -> None:
+    ensure_session()
     client, account = api(), user()
     top_bar(client, account)
     is_admin = account.get("role") == "admin"

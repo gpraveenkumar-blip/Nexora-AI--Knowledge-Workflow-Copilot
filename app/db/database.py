@@ -7,6 +7,7 @@ when SQLite is in use.
 """
 from __future__ import annotations
 
+import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 
@@ -81,6 +82,49 @@ def session_scope() -> Iterator[Session]:
         raise
     finally:
         db.close()
+
+
+def wait_for_database(timeout: float | None = None, interval: float = 2.0) -> None:
+    """Block until the database answers, or raise one readable error.
+
+    In Docker the API container and PostgreSQL start at the same time, so the
+    first connection attempt often lands before the server is listening. Without
+    this wait that race became a crash loop whose only output was a psycopg2
+    traceback that never named the host.
+    """
+    if IS_SQLITE:
+        return
+
+    budget = settings.db_wait_seconds if timeout is None else timeout
+    host = engine.url.host or "?"
+    port = engine.url.port or "?"
+    deadline = time.monotonic() + budget
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            with engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            if attempt > 1:
+                logger.info("Database at %s:%s answered after %s attempt(s)", host, port, attempt)
+            return
+        except Exception as exc:  # noqa: BLE001 - any driver error means "not ready yet"
+            if time.monotonic() >= deadline:
+                logger.error(
+                    "Cannot reach the database at %s:%s after %.0fs (%s). Check that the "
+                    "database service is running and shares a Docker network with this "
+                    "container: docker compose ps",
+                    host, port, budget, type(exc).__name__,
+                )
+                raise RuntimeError(
+                    f"database unreachable at {host}:{port} after {budget:.0f}s"
+                ) from exc
+            if attempt == 1:
+                logger.warning(
+                    "Database at %s:%s is not ready yet — retrying for up to %.0fs",
+                    host, port, budget,
+                )
+            time.sleep(min(interval, max(0.0, deadline - time.monotonic())))
 
 
 def init_db() -> None:

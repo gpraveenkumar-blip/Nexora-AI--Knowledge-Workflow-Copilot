@@ -5,7 +5,7 @@
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ Streamlit (frontend/)                                                    │
-│   13 pages · components · services/api_client.py (JWT bearer + SSE)      │
+│   7 pages · components · services/api_client.py (JWT bearer + SSE)       │
 └───────────────────────────────┬──────────────────────────────────────────┘
                                 │ HTTPS / JSON / SSE
 ┌───────────────────────────────▼──────────────────────────────────────────┐

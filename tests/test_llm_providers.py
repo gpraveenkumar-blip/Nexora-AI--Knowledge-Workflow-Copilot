@@ -374,3 +374,54 @@ def test_custom_provider_requires_a_base_url():
 
     with pytest.raises(ConfigurationError):
         create_provider("custom", "key", model="whatever", base_url="")
+
+
+# ------------------------------------------------------- test-connection probe
+@pytest.mark.asyncio
+async def test_connection_probe_asks_for_enough_tokens_for_a_reasoning_model():
+    """16 tokens was spent entirely on reasoning, so a working key looked broken."""
+    seen: dict = {}
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        import json as _json
+        seen.update(_json.loads(request.content))
+        return json_response(OPENAI_STYLE_REPLY)
+
+    provider = create_provider("sarvam", "k", client=make_client(handler))
+    await provider.test_connection()
+    assert seen["max_tokens"] >= 128
+
+
+@pytest.mark.asyncio
+async def test_empty_reply_from_a_truncated_model_is_explained_not_blamed_on_the_key():
+    async def handler(request: httpx.Request) -> httpx.Response:
+        return json_response({
+            "id": "x", "model": "sarvam-105b",
+            "choices": [{"index": 0, "message": {"role": "assistant", "content": ""},
+                         "finish_reason": "length"}],
+            "usage": {"prompt_tokens": 5, "completion_tokens": 256, "total_tokens": 261},
+        })
+
+    provider = create_provider("sarvam", "k", client=make_client(handler))
+    result = await provider.test_connection()
+    assert result.ok is False
+    assert result.error_code == "llm_reasoning_budget"
+    assert "reasoning" in result.message.lower()
+    assert "max_output_tokens" in result.message.lower()
+
+
+@pytest.mark.asyncio
+async def test_unreachable_host_names_the_url_and_the_reason():
+    """'ConnectError' alone told the user nothing; the message must say where and why."""
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("[Errno -2] Name or service not known")
+
+    provider = create_provider("custom", "k", model="m",
+                               base_url="https://api.example-typo.invalid/v1",
+                               client=make_client(handler))
+    with pytest.raises(LLMError) as exc:
+        await provider.chat(request_of())
+
+    message = str(exc.value)
+    assert "api.example-typo.invalid" in message      # which URL was tried
+    assert "does not resolve" in message.lower()      # and what is wrong with it

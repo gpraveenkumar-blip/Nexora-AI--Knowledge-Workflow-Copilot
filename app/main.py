@@ -44,11 +44,12 @@ TAGS_METADATA = [
 
 def _startup_tasks() -> None:
     from app.agents.tools import register_builtin_tools
-    from app.db.database import SessionLocal, init_db
+    from app.db.database import SessionLocal, init_db, wait_for_database
     from app.db.models import ToolRegistryEntry
     from app.services.auth import bootstrap_admin
     from app.services.knowledge_index import get_index
 
+    wait_for_database()
     init_db()
 
     db = SessionLocal()

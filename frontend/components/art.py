@@ -18,27 +18,13 @@ from __future__ import annotations
 # ---------------------------------------------------------------- logo mark
 LOGO_MARK = """<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
-<linearGradient id="nxLogoA" x1="4" y1="30" x2="22" y2="6" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#22d3ee"/>
-<stop offset="0.55" stop-color="#3b82f6"/>
-<stop offset="1" stop-color="#6366f1"/>
-</linearGradient>
-<linearGradient id="nxLogoB" x1="10" y1="6" x2="32" y2="30" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#6366f1"/>
-<stop offset="0.5" stop-color="#7c3aed"/>
-<stop offset="1" stop-color="#a855f7"/>
-</linearGradient>
-<linearGradient id="nxLogoC" x1="22" y1="30" x2="32" y2="6" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#4f46e5"/>
-<stop offset="1" stop-color="#22d3ee"/>
-</linearGradient>
 </defs>
 <path d="M7.5 29.5L11.2 7.5C11.4 6.2 12.8 5.6 13.9 6.3L16.5 8.1L12.6 29.5C12.4 30.6 11.4 31.3 10.3 31.1L8.4 30.8C7.8 30.7 7.4 30.1 7.5 29.5Z"
-fill="url(#nxLogoA)"/>
+fill="#2563eb"/>
 <path d="M12.2 6.6C13.1 5.9 14.4 6.1 15.1 7.1L25.4 26.8C26.1 28.1 25.3 29.8 23.8 30.1L21.9 30.5C21.1 30.7 20.2 30.2 19.8 29.4L11.4 10.6C10.9 9.2 11.2 7.4 12.2 6.6Z"
-fill="url(#nxLogoB)"/>
+fill="#6366f1"/>
 <path d="M23.4 29.6L27.1 7.6C27.3 6.4 28.4 5.7 29.6 5.9L31.4 6.3C32.1 6.4 32.5 7.1 32.4 7.8L28.5 29.6C28.3 30.7 27.3 31.4 26.1 31.2L24.3 30.9C23.7 30.8 23.3 30.2 23.4 29.6Z"
-fill="url(#nxLogoC)"/>
+fill="#2563eb"/>
 </svg>"""
 
 
@@ -125,45 +111,13 @@ def icon(name: str, size: int = 18, width: float = 1.8, *, css: str = "") -> str
 # brain & analytics screens — closely matching the reference hero right panel.
 HERO_ART = """<svg viewBox="0 0 580 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
-<linearGradient id="nxHeroBg" x1="40" y1="20" x2="560" y2="290" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#3b82f6" stop-opacity=".18"/>
-<stop offset="0.5" stop-color="#4f46e5" stop-opacity=".42"/>
-<stop offset="1" stop-color="#0b1533" stop-opacity=".86"/>
-</linearGradient>
-<linearGradient id="nxCyberSkin" x1="350" y1="36" x2="490" y2="280" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#e0f2fe"/>
-<stop offset="0.45" stop-color="#a5c8ff"/>
-<stop offset="1" stop-color="#4f67d6"/>
-</linearGradient>
-<linearGradient id="nxArmor" x1="340" y1="180" x2="530" y2="295" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#dbeafe"/>
-<stop offset="0.5" stop-color="#6366f1"/>
-<stop offset="1" stop-color="#1e1b4b"/>
-</linearGradient>
-<linearGradient id="nxHolo" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
-<stop offset="1" stop-color="#38bdf8" stop-opacity=".08"/>
-</linearGradient>
-<linearGradient id="nxBeam" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#22d3ee"/>
-<stop offset="0.55" stop-color="#818cf8"/>
-<stop offset="1" stop-color="#c084fc"/>
-</linearGradient>
-<radialGradient id="nxAuraCyan" cx="0.5" cy="0.5" r="0.5">
-<stop offset="0" stop-color="#22d3ee" stop-opacity=".68"/>
-<stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="nxAuraViolet" cx="0.5" cy="0.5" r="0.5">
-<stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/>
-<stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
-</radialGradient>
 <filter id="nxSoftGlow" x="-30%" y="-30%" width="160%" height="160%">
 <feGaussianBlur stdDeviation="10"/>
 </filter>
 </defs>
-<rect x="20" y="6" width="552" height="288" rx="22" fill="url(#nxHeroBg)"/>
-<circle cx="430" cy="115" r="128" fill="url(#nxAuraCyan)"/>
-<circle cx="215" cy="185" r="110" fill="url(#nxAuraViolet)"/>
+<rect x="20" y="6" width="552" height="288" rx="22" fill="#3b82f6"/>
+<circle cx="430" cy="115" r="128" fill="#2563eb"/>
+<circle cx="215" cy="185" r="110" fill="#2563eb"/>
 <g stroke="#67e8f9" stroke-opacity=".28" stroke-width="1.2">
 <path d="M40 244H150L180 214H280"/>
 <path d="M72 266H205L232 238H335"/>
@@ -174,23 +128,23 @@ HERO_ART = """<svg viewBox="0 0 580 300" fill="none" xmlns="http://www.w3.org/20
 <circle cx="255" cy="44" r="2.5"/><circle cx="352" cy="68" r="2.8"/>
 </g>
 <g>
-<rect x="42" y="102" width="114" height="90" rx="14" fill="url(#nxHolo)" stroke="#a5f3fc" stroke-opacity=".5" stroke-width="1.2"/>
+<rect x="42" y="102" width="114" height="90" rx="14" fill="#ffffff" stroke="#a5f3fc" stroke-opacity=".5" stroke-width="1.2"/>
 <rect x="56" y="116" width="46" height="5" rx="2.5" fill="#e0f2fe" opacity=".82"/>
-<rect x="56" y="160" width="12" height="18" rx="4" fill="#22d3ee" opacity=".9"/>
+<rect x="56" y="160" width="12" height="18" rx="4" fill="#2563eb" opacity=".9"/>
 <rect x="74" y="148" width="12" height="30" rx="4" fill="#60a5fa" opacity=".92"/>
 <rect x="92" y="136" width="12" height="42" rx="4" fill="#a78bfa" opacity=".95"/>
 <rect x="110" y="152" width="12" height="26" rx="4" fill="#67e8f9" opacity=".78"/>
 <rect x="128" y="130" width="12" height="48" rx="4" fill="#ffffff" opacity=".82"/>
-<circle cx="140" cy="118" r="3.5" fill="#22d3ee"/>
+<circle cx="140" cy="118" r="3.5" fill="#2563eb"/>
 </g>
 <g>
-<rect x="172" y="64" width="154" height="128" rx="16" fill="url(#nxHolo)" stroke="#e0f2fe" stroke-opacity=".6" stroke-width="1.3"/>
+<rect x="172" y="64" width="154" height="128" rx="16" fill="#ffffff" stroke="#e0f2fe" stroke-opacity=".6" stroke-width="1.3"/>
 <rect x="188" y="79" width="54" height="5" rx="2.5" fill="#ffffff" opacity=".8"/>
-<circle cx="308" cy="81" r="4" fill="#22d3ee"/>
+<circle cx="308" cy="81" r="4" fill="#2563eb"/>
 <circle cx="294" cy="81" r="4" fill="#a78bfa"/>
-<circle cx="249" cy="134" r="34" fill="#22d3ee" opacity=".16" filter="url(#nxSoftGlow)"/>
+<circle cx="249" cy="134" r="34" fill="#2563eb" opacity=".16" filter="url(#nxSoftGlow)"/>
 <path d="M249 102c-15 0-27 11-27 25 0 9 5 17 13 21v7c0 4 3 7 7 7h14c4 0 7-3 7-7v-7c8-4 13-12 13-21 0-14-12-25-27-25Z"
-fill="#0f1b4c" fill-opacity=".42" stroke="url(#nxBeam)" stroke-width="2"/>
+fill="#0f1b4c" fill-opacity=".42" stroke="#2563eb" stroke-width="2"/>
 <g stroke="#a5f3fc" stroke-width="1.25" stroke-opacity=".85">
 <path d="M249 104v56M233 118l16 10 16-10M228 134l21 8 21-8M236 148l13-6 13 6"/>
 </g>
@@ -201,30 +155,30 @@ fill="#0f1b4c" fill-opacity=".42" stroke="url(#nxBeam)" stroke-width="2"/>
 </g>
 </g>
 <g>
-<rect x="130" y="210" width="152" height="58" rx="14" fill="url(#nxHolo)" stroke="#a5b4fc" stroke-opacity=".48" stroke-width="1.1"/>
+<rect x="130" y="210" width="152" height="58" rx="14" fill="#ffffff" stroke="#a5b4fc" stroke-opacity=".48" stroke-width="1.1"/>
 <path d="M146 250c12-4 18-18 30-16s18 11 30 7 20-20 34-18 16 10 26 4"
-stroke="url(#nxBeam)" stroke-width="2.6" stroke-linecap="round"/>
-<circle cx="266" cy="227" r="4" fill="#22d3ee"/>
+stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="266" cy="227" r="4" fill="#2563eb"/>
 <rect x="146" y="222" width="44" height="4.5" rx="2.2" fill="#ffffff" opacity=".75"/>
 </g>
 <g>
-<path d="M352 294c8-46 34-74 80-82 48-8 94 12 118 82H352Z" fill="url(#nxArmor)" stroke="#93c5fd" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M352 294c8-46 34-74 80-82 48-8 94 12 118 82H352Z" fill="#dbeafe" stroke="#93c5fd" stroke-opacity=".55" stroke-width="1.5"/>
 <path d="M396 220c18 12 52 14 74 0" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
 <path d="M402 246c16 8 44 8 62 0" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
 <path d="M412 178h42v44c-14 8-28 8-42 0v-44Z" fill="#7c98e8" stroke="#bae6fd" stroke-opacity=".5"/>
 <path d="M424 188v28M438 188v28" stroke="#67e8f9" stroke-width="1.4" opacity=".7"/>
 <path d="M428 42c44 0 74 30 74 74 0 38-20 72-56 78-28 4-54-12-62-42-3-10-9-16-8-22 1-5 7-8 9-15-5-6-3-16 1-23 7-30 16-50 42-50Z"
-fill="url(#nxCyberSkin)" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.5"/>
+fill="#e0f2fe" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.5"/>
 <path d="M388 118c6-3 14-3 20 0" stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round"/>
 <ellipse cx="398" cy="126" rx="6.5" ry="3.4" fill="#0f172a"/>
-<circle cx="397" cy="126" r="2.2" fill="#22d3ee"/>
+<circle cx="397" cy="126" r="2.2" fill="#2563eb"/>
 <path d="M391 154c7 4 16 4 23 1" stroke="#3b52a5" stroke-width="2" stroke-linecap="round"/>
 <path d="M412 45c44-8 84 18 92 66" stroke="#1e1b4b" stroke-width="11" stroke-linecap="round"/>
-<path d="M412 45c44-8 84 18 92 66" stroke="url(#nxBeam)" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M412 45c44-8 84 18 92 66" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
 <ellipse cx="472" cy="126" rx="22" ry="28" fill="#131c42" stroke="#67e8f9" stroke-width="2.4"/>
 <ellipse cx="472" cy="126" rx="13" ry="17" fill="#1e295e" stroke="#a78bfa" stroke-width="1.6"/>
-<circle cx="472" cy="126" r="6" fill="#22d3ee"/>
-<circle cx="472" cy="126" r="11" fill="#22d3ee" opacity=".25"/>
+<circle cx="472" cy="126" r="6" fill="#2563eb"/>
+<circle cx="472" cy="126" r="11" fill="#2563eb" opacity=".25"/>
 </g>
 <g fill="#ffffff" opacity=".8">
 <circle cx="144" cy="70" r="2.4"/><circle cx="348" cy="36" r="2.2"/>
@@ -240,29 +194,20 @@ def hero_art() -> str:
 # --------------------------------------------------------- assistant mascot
 ASSISTANT_AVATAR = """<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
-<linearGradient id="nxBotBody" x1="16" y1="14" x2="80" y2="84" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#e0e7ff"/><stop offset="0.55" stop-color="#c7d2fe"/><stop offset="1" stop-color="#a5f3fc"/>
-</linearGradient>
-<linearGradient id="nxBotVisor" x1="24" y1="36" x2="72" y2="62" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#0f173c"/><stop offset="1" stop-color="#1e2968"/>
-</linearGradient>
-<linearGradient id="nxBotAccent" x1="20" y1="20" x2="76" y2="76" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#4f46e5"/><stop offset="0.5" stop-color="#7c3aed"/><stop offset="1" stop-color="#22d3ee"/>
-</linearGradient>
 </defs>
 <circle cx="48" cy="52" r="38" fill="#6366f1" opacity=".1"/>
-<path d="M48 16v9" stroke="url(#nxBotAccent)" stroke-width="3.2" stroke-linecap="round"/>
-<circle cx="48" cy="13" r="4.2" fill="#22d3ee"/>
-<rect x="13" y="42" width="7" height="18" rx="3.5" fill="url(#nxBotAccent)"/>
-<rect x="76" y="42" width="7" height="18" rx="3.5" fill="url(#nxBotAccent)"/>
-<rect x="20" y="25" width="56" height="46" rx="18" fill="url(#nxBotBody)" stroke="url(#nxBotAccent)" stroke-width="2.4"/>
-<rect x="27" y="34" width="42" height="26" rx="11" fill="url(#nxBotVisor)"/>
-<circle cx="39" cy="46" r="4.2" fill="#22d3ee"/>
-<circle cx="57" cy="46" r="4.2" fill="#22d3ee"/>
+<path d="M48 16v9" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="48" cy="13" r="4.2" fill="#2563eb"/>
+<rect x="13" y="42" width="7" height="18" rx="3.5" fill="#2563eb"/>
+<rect x="76" y="42" width="7" height="18" rx="3.5" fill="#2563eb"/>
+<rect x="20" y="25" width="56" height="46" rx="18" fill="#e0e7ff" stroke="#2563eb" stroke-width="2.4"/>
+<rect x="27" y="34" width="42" height="26" rx="11" fill="#0f173c"/>
+<circle cx="39" cy="46" r="4.2" fill="#2563eb"/>
+<circle cx="57" cy="46" r="4.2" fill="#2563eb"/>
 <circle cx="37.6" cy="44.6" r="1.3" fill="#ffffff"/>
 <circle cx="55.6" cy="44.6" r="1.3" fill="#ffffff"/>
 <path d="M42 54.5c3 2.6 9 2.6 12 0" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M35 76c4-3 22-3 26 0" stroke="url(#nxBotAccent)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+<path d="M35 76c4-3 22-3 26 0" stroke="#2563eb" stroke-width="3" stroke-linecap="round" opacity=".55"/>
 </svg>"""
 
 
@@ -273,25 +218,16 @@ def assistant_avatar() -> str:
 # --------------------------------------------------------- empty-state art
 EMPTY_ART = """<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
-<linearGradient id="nxEmptyA" x1="28" y1="28" x2="132" y2="100" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#4f46e5"/><stop offset="0.55" stop-color="#7c3aed"/><stop offset="1" stop-color="#22d3ee"/>
-</linearGradient>
-<linearGradient id="nxEmptyB" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#eef0ff"/><stop offset="1" stop-color="#e3f9fe"/>
-</linearGradient>
-<radialGradient id="nxEmptyGlow" cx="0.5" cy="0.5" r="0.5">
-<stop offset="0" stop-color="#a5b4fc" stop-opacity=".65"/><stop offset="1" stop-color="#a5b4fc" stop-opacity="0"/>
-</radialGradient>
 </defs>
-<circle cx="80" cy="62" r="46" fill="url(#nxEmptyGlow)"/>
+<circle cx="80" cy="62" r="46" fill="#a5b4fc"/>
 <path d="M46 84c-9 0-16-6.6-16-14.8 0-8 6.3-14.4 14.2-14.7C47 43.6 57.5 35 70 35c12.9 0 23.6 9.2 25.4 21.2 7.6.6 13.6 6.6 13.6 14.2 0 7.9-6.6 14.2-14.8 14.2H46Z"
-fill="url(#nxEmptyB)" stroke="url(#nxEmptyA)" stroke-width="2" stroke-linejoin="round"/>
-<rect x="56" y="49" width="36" height="29" rx="6" fill="#fff" stroke="url(#nxEmptyA)" stroke-width="2"/>
+fill="#eef0ff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+<rect x="56" y="49" width="36" height="29" rx="6" fill="#fff" stroke="#2563eb" stroke-width="2"/>
 <path d="M63 58h22M63 65h16M63 72h10" stroke="#c7d2fe" stroke-width="2.2" stroke-linecap="round"/>
 <path d="M104 62l12 4.5v8.5c0 6.5-4.5 11.4-12 14-7.5-2.6-12-7.5-12-14v-8.5L104 62Z"
-fill="url(#nxEmptyA)"/>
+fill="#2563eb"/>
 <path d="M99.5 74.5l3 3 6-6.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M116 34l2.2 5.4 5.4 2.2-5.4 2.2-2.2 5.4-2.2-5.4-5.4-2.2 5.4-2.2 2.2-5.4Z" fill="url(#nxEmptyA)" opacity=".9"/>
+<path d="M116 34l2.2 5.4 5.4 2.2-5.4 2.2-2.2 5.4-2.2-5.4-5.4-2.2 5.4-2.2 2.2-5.4Z" fill="#2563eb" opacity=".9"/>
 <circle cx="38" cy="44" r="3" fill="#a5b4fc"/>
 </svg>"""
 
@@ -303,21 +239,18 @@ def empty_art() -> str:
 # ------------------------------------------------------ not-found / search art
 NOT_FOUND_ART = """<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
-<linearGradient id="nxNfGrad" x1="25" y1="20" x2="135" y2="105" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#4f46e5"/><stop offset="0.55" stop-color="#7c3aed"/><stop offset="1" stop-color="#22d3ee"/>
-</linearGradient>
 </defs>
 <ellipse cx="82" cy="102" rx="46" ry="8" fill="#6366f1" opacity=".12"/>
-<rect x="60" y="34" width="46" height="36" rx="14" fill="#eef2ff" stroke="url(#nxNfGrad)" stroke-width="2.2"/>
+<rect x="60" y="34" width="46" height="36" rx="14" fill="#eef2ff" stroke="#2563eb" stroke-width="2.2"/>
 <rect x="68" y="42" width="30" height="18" rx="7" fill="#0f173c"/>
-<circle cx="77" cy="51" r="3" fill="#22d3ee"/><circle cx="89" cy="51" r="3" fill="#22d3ee"/>
-<path d="M83 24v10" stroke="url(#nxNfGrad)" stroke-width="2.4" stroke-linecap="round"/>
-<circle cx="83" cy="21" r="3.5" fill="#22d3ee"/>
-<rect x="68" y="72" width="30" height="22" rx="9" fill="#eef2ff" stroke="url(#nxNfGrad)" stroke-width="2"/>
-<circle cx="44" cy="58" r="14" fill="#ffffff" stroke="url(#nxNfGrad)" stroke-width="2.6"/>
-<path d="M54 68l10 10" stroke="url(#nxNfGrad)" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="77" cy="51" r="3" fill="#2563eb"/><circle cx="89" cy="51" r="3" fill="#2563eb"/>
+<path d="M83 24v10" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="83" cy="21" r="3.5" fill="#2563eb"/>
+<rect x="68" y="72" width="30" height="22" rx="9" fill="#eef2ff" stroke="#2563eb" stroke-width="2"/>
+<circle cx="44" cy="58" r="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.6"/>
+<path d="M54 68l10 10" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
 <text x="116" y="42" fill="#818cf8" font-size="16" font-weight="800">?</text>
-<text x="32" y="36" fill="#22d3ee" font-size="13" font-weight="800">?</text>
+<text x="32" y="36" fill="#2563eb" font-size="13" font-weight="800">?</text>
 </svg>"""
 
 
@@ -328,21 +261,9 @@ def not_found_art() -> str:
 # ------------------------------------------------------ auth cosmic globe art
 AUTH_GLOBE_ART = """<svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
-<radialGradient id="nxGlobeBg" cx="0.42" cy="0.38" r="0.58">
-<stop offset="0" stop-color="#38bdf8" stop-opacity=".85"/>
-<stop offset="0.45" stop-color="#4f46e5" stop-opacity=".75"/>
-<stop offset="0.85" stop-color="#1e1b4b" stop-opacity=".95"/>
-<stop offset="1" stop-color="#090d24" stop-opacity="0"/>
-</radialGradient>
-<linearGradient id="nxOrbit" x1="40" y1="60" x2="380" y2="360" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/>
-</linearGradient>
-<radialGradient id="nxHalo" cx="0.5" cy="0.5" r="0.5">
-<stop offset="0" stop-color="#6366f1" stop-opacity=".42"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
-</radialGradient>
 </defs>
-<circle cx="210" cy="210" r="196" fill="url(#nxHalo)"/>
-<circle cx="210" cy="210" r="134" fill="url(#nxGlobeBg)" stroke="url(#nxOrbit)" stroke-width="1.8"/>
+<circle cx="210" cy="210" r="196" fill="#6366f1"/>
+<circle cx="210" cy="210" r="134" fill="#38bdf8" stroke="#2563eb" stroke-width="1.8"/>
 <g stroke="#a5f3fc" stroke-opacity=".35" stroke-width="1.1">
 <ellipse cx="210" cy="210" rx="134" ry="44"/>
 <ellipse cx="210" cy="210" rx="134" ry="92"/>
@@ -359,9 +280,9 @@ AUTH_GLOBE_ART = """<svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.
 <circle cx="136" cy="168" r="4.5"/><circle cx="192" cy="138" r="5"/>
 <circle cx="254" cy="162" r="4.2"/><circle cx="294" cy="210" r="5.2"/>
 <circle cx="240" cy="268" r="4.5"/><circle cx="164" cy="250" r="4"/>
-<circle cx="214" cy="210" r="6" fill="#22d3ee"/>
+<circle cx="214" cy="210" r="6" fill="#2563eb"/>
 </g>
-<circle cx="214" cy="210" r="14" fill="#22d3ee" opacity=".24"/>
+<circle cx="214" cy="210" r="14" fill="#2563eb" opacity=".24"/>
 <circle cx="62" cy="144" r="4" fill="#67e8f9"/>
 <circle cx="366" cy="272" r="4.5" fill="#c084fc"/>
 <circle cx="332" cy="84" r="3" fill="#ffffff" opacity=".8"/>
@@ -374,25 +295,17 @@ def auth_globe_art() -> str:
 
 # ------------------------------------------------------------ auth backdrop
 def auth_backdrop() -> str:
-    """Cosmic dark-navy backdrop for the sign-in screen, matching the reference."""
-    return """<div class="nx-auth-bg" aria-hidden="true">
-<div class="nx-auth-orb nx-auth-orb--1"></div>
-<div class="nx-auth-orb nx-auth-orb--2"></div>
-<div class="nx-auth-grid"></div>
-</div>"""
+    """No decorative backdrop: the sign-in screen is a plain light page."""
+    return '<div class="nx-auth-bg" aria-hidden="true"></div>'
 
 
 AUTH_CSS = """
+/* Sign-in screen: plain white card on light grey, one blue accent. */
 .stApp, [data-testid="stAppViewContainer"] {
-  background: #060b1f !important;
-  color: #eef2ff !important;
+  background: #f7f8fa !important;
+  color: #111827 !important;
 }
-
-/* Completely hide all sidebars and sidebar toggle controls before login */
 [data-testid="stSidebar"],
-[data-testid="stSidebar"][aria-expanded="false"],
-[data-testid="stSidebar"][aria-expanded="true"],
-section[data-testid="stSidebar"],
 [data-testid="stSidebarNav"],
 [data-testid="stSidebarCollapseButton"],
 [data-testid="stExpandSidebarButton"],
@@ -400,349 +313,137 @@ section[data-testid="stSidebar"],
   display: none !important;
   visibility: hidden !important;
   width: 0 !important;
-  min-width: 0 !important;
-  max-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
 }
-@media (min-width: 960px) {
-  [data-testid="stSidebar"],
-  [data-testid="stSidebar"][aria-expanded="false"],
-  [data-testid="stSidebar"][aria-expanded="true"],
-  section[data-testid="stSidebar"] {
-    display: none !important;
-    visibility: hidden !important;
-    width: 0 !important;
-    min-width: 0 !important;
-    max-width: 0 !important;
-  }
-}
-[data-testid="stAppViewContainer"] [data-testid="stMain"],
-[data-testid="stMain"] {
-  margin-left: 0 !important;
-  width: 100% !important;
-}
+[data-testid="stHeader"] { background: transparent !important; }
 
-.nx-auth-bg {
-  position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none;
-  background: radial-gradient(120% 100% at 22% 18%, #121c4a 0%, #070d26 52%, #050919 100%);
-}
-.nx-auth-orb { position: absolute; border-radius: 50%; filter: blur(85px); }
-.nx-auth-orb--1 {
-  width: 560px; height: 560px; left: -120px; top: -100px; opacity: .48;
-  background: radial-gradient(circle, #4f46e5 0%, transparent 70%);
-}
-.nx-auth-orb--2 {
-  width: 640px; height: 640px; right: -180px; bottom: -180px; opacity: .34;
-  background: radial-gradient(circle, #22d3ee 0%, transparent 70%);
-}
-.nx-auth-grid {
-  position: absolute; inset: 0;
-  background-image: radial-gradient(rgba(129, 140, 248, .22) 1px, transparent 1px);
-  background-size: 26px 26px;
-  mask-image: radial-gradient(85% 65% at 50% 45%, #000 0%, transparent 78%);
-  -webkit-mask-image: radial-gradient(85% 65% at 50% 45%, #000 0%, transparent 78%);
-}
-.nx-auth-stage {
-  position: relative; z-index: 2; padding: 1rem 0.5rem; text-align: center;
-}
+.nx-auth-bg { display: none !important; }
+
+/* left column: product blurb */
+.nx-auth-stage { padding: 1.2rem 0.4rem 0 0.4rem; }
 .nx-auth-stage-title {
-  font-size: 1.85rem; font-weight: 850; color: #ffffff; letter-spacing: -.035em;
-  margin-top: 0.35rem;
+  font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em;
+  color: #111827; margin: 0.9rem 0 0.4rem 0;
 }
-.nx-auth-stage-sub {
-  font-size: 0.92rem; color: rgba(210, 222, 255, 0.8); margin-top: 0.35rem;
-  max-width: 38ch; margin-left: auto; margin-right: auto; line-height: 1.55;
-}
+.nx-auth-stage-sub { font-size: 0.9rem; line-height: 1.6; color: #4b5563; }
+.nx-auth-stage svg { max-width: 190px; height: auto; }
+
+/* the form card */
 div[class*="st-key-nxauthcard"] {
-  position: relative; z-index: 2;
-  background: rgba(15, 22, 50, 0.92);
-  border: 1px solid rgba(165, 180, 252, 0.3);
-  border-radius: 22px;
-  padding: 1.75rem 1.85rem 1.55rem 1.85rem;
-  backdrop-filter: blur(18px);
-  box-shadow: 0 32px 84px -32px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .12);
+  background: #ffffff !important;
+  border: 1px solid #e2e5e9 !important;
+  border-radius: 10px !important;
+  padding: 1.4rem 1.4rem 1.1rem 1.4rem !important;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.05) !important;
+  backdrop-filter: none !important;
 }
+.nx-auth-head { text-align: center; margin-bottom: 0.9rem; }
+.nx-auth-logo { display: flex; justify-content: center; margin-bottom: 0.5rem; }
+.nx-auth-logo svg { width: 38px; height: 38px; }
+.nx-auth-title { font-size: 1.05rem; font-weight: 700; color: #111827; }
+.nx-auth-sub { font-size: 0.8rem; color: #6b7280; margin-top: 0.15rem; }
+.nx-auth-foot { font-size: 0.72rem; color: #6b7280; text-align: center; margin-top: 0.7rem; }
+
+/* labels, inputs, tabs and buttons inside the card */
 div[class*="st-key-nxauthcard"] label,
-div[class*="st-key-nxauthcard"] [data-testid="stWidgetLabel"] p,
-div[class*="st-key-nxauthcard"] [data-testid="stCheckbox"] label span,
-div[class*="st-key-nxauthcard"] [data-testid="stCheckbox"] label p {
-  color: #e2e8f0 !important;
+div[class*="st-key-nxauthcard"] [data-testid="stWidgetLabel"] p {
+  color: #374151 !important;
+  font-size: 0.8rem !important;
   font-weight: 600 !important;
 }
-div[class*="st-key-nxauthcard"] [data-testid="stForm"] {
-  background: rgba(8, 13, 34, 0.58) !important;
-  border: 1px solid rgba(165, 180, 252, 0.24) !important;
-  border-radius: 14px !important;
-  padding: 1.05rem 1.1rem 1.15rem 1.1rem !important;
-}
-
-/* Login inputs: single crisp border, bright white text, cyan caret, autofill override.
-   Streamlit 1.67 no longer emits BaseWeb attributes; the bordered box is
-   [data-testid="stTextInputRootElement"] and the field is [stTextInputField].
-   Both are styled here so the dark card can never show white-on-white. */
 div[class*="st-key-nxauthcard"] [data-testid="stTextInputRootElement"] {
-  background: #0a122e !important;
-  border: 1.5px solid rgba(165, 180, 252, 0.44) !important;
-  border-radius: 10px !important;
-  min-height: 44px !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd1d8 !important;
+  border-radius: 8px !important;
   box-shadow: none !important;
+}
+div[class*="st-key-nxauthcard"] [data-testid="stTextInputField"] {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #2563eb !important;
 }
 div[class*="st-key-nxauthcard"] [data-testid="stTextInputRootElement"]:focus-within {
-  border-color: #38bdf8 !important;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24) !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18) !important;
 }
-div[class*="st-key-nxauthcard"] [data-testid="stTextInputField"],
-div[class*="st-key-nxauthcard"] .stTextInput input {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  caret-color: #38bdf8 !important;
-  font-size: 0.94rem !important;
-  font-weight: 500 !important;
-  padding: 0.55rem 0.85rem !important;
+div[class*="st-key-nxauthcard"] [data-testid="InputInstructions"] { color: #9ca3af !important; }
+div[class*="st-key-nxauthcard"] [data-testid="stTabs"] [role="tablist"] {
+  border-bottom: 1px solid #e2e5e9 !important;
+  gap: 0.25rem !important;
 }
-div[class*="st-key-nxauthcard"] [data-testid="stTextInputField"]::placeholder,
-div[class*="st-key-nxauthcard"] .stTextInput input::placeholder {
-  color: rgba(186, 200, 232, 0.58) !important;
-  -webkit-text-fill-color: rgba(186, 200, 232, 0.58) !important;
-  opacity: 1 !important;
+div[class*="st-key-nxauthcard"] [data-testid="stTab"] {
+  color: #6b7280 !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  padding: 0.4rem 0.6rem !important;
 }
-div[class*="st-key-nxauthcard"] [data-testid="stTextInputField"]:-webkit-autofill,
-div[class*="st-key-nxauthcard"] [data-testid="stTextInputField"]:-webkit-autofill:hover,
-div[class*="st-key-nxauthcard"] [data-testid="stTextInputField"]:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #0a122e inset !important;
-  -webkit-text-fill-color: #ffffff !important;
-  caret-color: #38bdf8 !important;
-  transition: background-color 5000s ease-in-out 0s;
+div[class*="st-key-nxauthcard"] [data-testid="stTab"][aria-selected="true"] {
+  color: #2563eb !important;
 }
-div[class*="st-key-nxauthcard"] [data-testid="stTextInput"] button {
-  color: #e2e8f0 !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  min-height: auto !important;
-  padding: 0.25rem 0.5rem !important;
-}
-div[class*="st-key-nxauthcard"] [data-testid="stTextInput"] button svg {
-  fill: #e2e8f0 !important;
-  color: #e2e8f0 !important;
-}
-div[class*="st-key-nxauthcard"] [data-testid="stTextInput"] button:hover svg {
-  fill: #38bdf8 !important;
-  color: #38bdf8 !important;
-}
-div[class*="st-key-nxauthcard"] [data-testid="stAlert"] {
-  background: #4a1122 !important;
-  border: 1px solid rgba(251, 113, 133, 0.6) !important;
-  color: #ffe4e6 !important;
-}
-div[class*="st-key-nxauthcard"] [data-testid="stAlert"] > div,
-div[class*="st-key-nxauthcard"] [data-testid^="stAlertContent"],
-div[class*="st-key-nxauthcard"] [data-testid="stAlertContainer"] {
-  background: transparent !important;
-  border-color: transparent !important;
-  color: #ffe4e6 !important;
-}
-div[class*="st-key-nxauthcard"] [data-testid="InputInstructions"],
-div[class*="st-key-nxauthcard"] [data-testid="InputInstructions"] * {
-  color: rgba(203, 213, 245, 0.82) !important;
-}
-div[class*="st-key-nxauthcard"] [data-testid="stAlert"] p,
-div[class*="st-key-nxauthcard"] [data-testid="stAlert"] span {
-  color: #ffe4e6 !important;
-}
-/* Alerts on the dark card: solid fills, so a translucent tint can never land on
-   a light base and leave pale text on a pale box (the unreadable "sign-in
-   failed" message users reported). */
-div[class*="st-key-nxauthcard"] .nx-alert,
-div[class*="st-key-nxauthcard"] .nx-alert p,
-div[class*="st-key-nxauthcard"] .nx-alert span {
-  font-size: 0.83rem;
-  line-height: 1.5;
-}
-div[class*="st-key-nxauthcard"] .nx-alert--warn {
-  background: #452c07 !important;
-  border: 1px solid rgba(251, 191, 36, 0.55) !important;
-  color: #fde68a !important;
-}
-div[class*="st-key-nxauthcard"] .nx-alert--err {
-  background: #4a1122 !important;
-  border: 1px solid rgba(251, 113, 133, 0.6) !important;
-  color: #ffe4e6 !important;
-}
-div[class*="st-key-nxauthcard"] .nx-alert--info {
-  background: #0c2b45 !important;
-  border: 1px solid rgba(103, 232, 249, 0.45) !important;
-  color: #e0f2fe !important;
-}
-div[class*="st-key-nxauthcard"] .nx-alert--ok {
-  background: #06301f !important;
-  border: 1px solid rgba(52, 211, 153, 0.45) !important;
-  color: #d1fae5 !important;
-}
-div[class*="st-key-nxauthcard"] .nx-alert svg { color: currentColor !important; }
-
-/* Crisp segmented login tabs */
-div[class*="st-key-nxauthcard"] .stTabs [role="tablist"] {
-  gap: 0.4rem;
-  background: rgba(8, 13, 34, 0.78);
-  border: 1px solid rgba(165, 180, 252, 0.24);
-  border-radius: 12px;
-  padding: 0.28rem;
-  margin-bottom: 0.35rem;
-}
-div[class*="st-key-nxauthcard"] .stTabs [data-testid="stTab"] {
-  flex: 1 1 0;
-  justify-content: center;
-  border-radius: 9px !important;
-  padding: 0.56rem 0.75rem !important;
-  border-bottom: none !important;
-  color: #cbd5e1 !important;
-  font-weight: 650 !important;
-  font-size: 0.86rem !important;
-  background: transparent !important;
-  transition: all 0.16s ease;
-}
-div[class*="st-key-nxauthcard"] .stTabs [data-testid="stTab"] p {
-  color: #cbd5e1 !important;
-  font-weight: 650 !important;
-}
-div[class*="st-key-nxauthcard"] .stTabs [data-testid="stTab"]:hover {
-  background: rgba(99, 102, 241, 0.2) !important;
-  color: #ffffff !important;
-}
-div[class*="st-key-nxauthcard"] .stTabs [aria-selected="true"] {
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 60%, #0ea5e9 100%) !important;
-  color: #ffffff !important;
-  box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.9);
-}
-div[class*="st-key-nxauthcard"] .stTabs [aria-selected="true"] p {
-  color: #ffffff !important;
-  font-weight: 700 !important;
-}
-div[class*="st-key-nxauthcard"] .stTabs .react-aria-SelectionIndicator {
-  display: none !important;
-}
-
-/* Crystal-clear primary submit and action buttons on login screen */
-div[class*="st-key-nxauthcard"] .stButton > button[kind="primary"],
-div[class*="st-key-nxauthcard"] .stFormSubmitButton > button,
-div[class*="st-key-nxauthcard"] [data-testid="stFormSubmitButton"] button,
-div[class*="st-key-nxauthcard"] [data-testid="stBaseButton-primary"],
+div[class*="st-key-nxauthcard"] [data-testid="stTab"] p { color: inherit !important; }
+div[class*="st-key-nxauthcard"] .react-aria-SelectionIndicator { background: #2563eb !important; }
+div[class*="st-key-nxauthcard"] .stButton > button,
 div[class*="st-key-nxauthcard"] [data-testid="stBaseButton-primaryFormSubmit"] {
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #06b6d4 100%) !important;
-  border: 1px solid rgba(199, 210, 254, 0.38) !important;
-  border-radius: 12px !important;
-  min-height: 46px !important;
-  padding: 0.62rem 1.2rem !important;
+  background: #2563eb !important;
+  background-image: none !important;
+  border: 1px solid #2563eb !important;
+  border-radius: 8px !important;
   color: #ffffff !important;
-  font-size: 0.95rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.01em !important;
-  box-shadow: 0 12px 28px -8px rgba(99, 102, 241, 0.85) !important;
-  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  padding: 0.45rem 0.9rem !important;
 }
-div[class*="st-key-nxauthcard"] .stButton > button[kind="primary"] p,
-div[class*="st-key-nxauthcard"] .stFormSubmitButton > button p,
-div[class*="st-key-nxauthcard"] [data-testid="stFormSubmitButton"] button p,
-div[class*="st-key-nxauthcard"] [data-testid="stBaseButton-primary"] p,
+div[class*="st-key-nxauthcard"] .stButton > button p,
 div[class*="st-key-nxauthcard"] [data-testid="stBaseButton-primaryFormSubmit"] p {
   color: #ffffff !important;
-  font-weight: 700 !important;
-  font-size: 0.95rem !important;
 }
-div[class*="st-key-nxauthcard"] .stButton > button[kind="primary"]:hover,
-div[class*="st-key-nxauthcard"] .stFormSubmitButton > button:hover,
-div[class*="st-key-nxauthcard"] [data-testid="stFormSubmitButton"] button:hover,
-div[class*="st-key-nxauthcard"] [data-testid="stBaseButton-primary"]:hover,
+div[class*="st-key-nxauthcard"] .stButton > button:hover,
 div[class*="st-key-nxauthcard"] [data-testid="stBaseButton-primaryFormSubmit"]:hover {
-  filter: brightness(1.08) !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 16px 34px -8px rgba(6, 182, 212, 0.78) !important;
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+}
+div[class*="st-key-nxauthcard"] [data-testid="stCheckbox"] p {
+  color: #4b5563 !important;
+  font-size: 0.78rem !important;
+}
+div[class*="st-key-nxauthcard"] [data-testid="stAlert"],
+div[class*="st-key-nxauthcard"] [data-testid="stAlertContainer"] {
+  background: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+  border-radius: 8px !important;
+  color: #991b1b !important;
+}
+div[class*="st-key-nxauthcard"] [data-testid^="stAlertContent"] {
+  background: transparent !important;
+  color: #991b1b !important;
+}
+div[class*="st-key-nxauthcard"] [data-testid^="stAlertContent"] p {
+  color: #991b1b !important;
+  font-size: 0.8rem !important;
+}
+div[class*="st-key-nxauthcard"] .nx-alert--err,
+div[class*="st-key-nxauthcard"] .nx-alert--warn,
+div[class*="st-key-nxauthcard"] .nx-alert--info,
+div[class*="st-key-nxauthcard"] .nx-alert--ok {
+  background: #f9fafb !important;
+  border: 1px solid #e2e5e9 !important;
+  color: #374151 !important;
+  border-radius: 8px !important;
+  font-size: 0.8rem !important;
 }
 
-/* Distinct emerald-teal high-contrast button inside the Admin Login portal */
-div[class*="st-key-nxadminlogin"] [data-testid="stFormSubmitButton"] button,
-div[class*="st-key-nxadminlogin"] .stFormSubmitButton > button,
-div[class*="st-key-nxadminlogin"] [data-testid="stBaseButton-primaryFormSubmit"],
-div[class*="st-key-nxadminlogin"] [data-testid="stBaseButton-primary"] {
-  background: linear-gradient(135deg, #059669 0%, #0d9488 52%, #0284c7 100%) !important;
-  border: 1px solid rgba(110, 231, 183, 0.48) !important;
-  box-shadow: 0 12px 28px -8px rgba(13, 148, 136, 0.85) !important;
-}
-div[class*="st-key-nxadminlogin"] [data-testid="stFormSubmitButton"] button:hover,
-div[class*="st-key-nxadminlogin"] .stFormSubmitButton > button:hover,
-div[class*="st-key-nxadminlogin"] [data-testid="stBaseButton-primaryFormSubmit"]:hover,
-div[class*="st-key-nxadminlogin"] [data-testid="stBaseButton-primary"]:hover {
-  box-shadow: 0 16px 34px -8px rgba(16, 185, 129, 0.85) !important;
-}
-
-/* Clear secondary buttons on login screen */
-div[class*="st-key-nxauthcard"] [data-testid="stBaseButton-secondary"] {
-  background: rgba(30, 41, 82, 0.94) !important;
-  border: 1.5px solid rgba(165, 180, 252, 0.45) !important;
-  border-radius: 12px !important;
-  min-height: 46px !important;
-  color: #ffffff !important;
-  font-weight: 700 !important;
-}
-div[class*="st-key-nxauthcard"] [data-testid="stBaseButton-secondary"] p {
-  color: #ffffff !important;
-  font-weight: 700 !important;
-  font-size: 0.92rem !important;
-}
-div[class*="st-key-nxauthcard"] [data-testid="stBaseButton-secondary"]:hover {
-  background: rgba(55, 65, 120, 0.96) !important;
-  border-color: #67e8f9 !important;
-}
-
-/* Portal role banners inside User Login vs Admin Login */
+/* portal banners */
 .nx-portal-banner {
   display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  padding: 0.72rem 0.9rem;
-  border-radius: 12px;
-  margin-bottom: 0.75rem;
-  font-size: 0.8rem;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
   line-height: 1.45;
+  margin-bottom: 0.7rem;
 }
-.nx-portal-banner--user {
-  background: rgba(79, 70, 229, 0.18);
-  border: 1px solid rgba(129, 140, 248, 0.38);
-  color: #e0e7ff;
-}
-.nx-portal-banner--admin {
-  background: rgba(16, 185, 129, 0.16);
-  border: 1px solid rgba(52, 211, 153, 0.42);
-  color: #d1fae5;
-}
-.nx-portal-banner strong {
-  display: block;
-  font-size: 0.85rem;
-  color: #ffffff;
-  margin-bottom: 0.12rem;
-}
-
-.nx-auth-card { position: relative; z-index: 2; }
-.nx-auth-head { text-align: center; margin-bottom: 1rem; }
-.nx-auth-logo {
-  width: 54px; height: 54px; margin: 0 auto 0.7rem auto; border-radius: 16px;
-  display: grid; place-items: center;
-  background: linear-gradient(145deg, rgba(79, 70, 229, 0.35), rgba(34, 211, 238, 0.18));
-  border: 1px solid rgba(165, 180, 252, 0.3);
-  box-shadow: 0 14px 32px -12px rgba(99, 102, 241, .9);
-}
-.nx-auth-logo svg { width: 34px; height: 34px; }
-.nx-auth-title { font-size: 1.45rem; font-weight: 820; color: #ffffff; letter-spacing: -.03em; }
-.nx-auth-sub { font-size: .84rem; color: rgba(203, 213, 245, 0.8); margin-top: .28rem; }
-.nx-auth-foot { text-align: center; font-size: .75rem; color: rgba(203, 213, 245, 0.72); margin-top: 0.9rem; }
+.nx-portal-banner--user { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+.nx-portal-banner--admin { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+.nx-portal-banner strong { color: inherit; }
 """
 
 

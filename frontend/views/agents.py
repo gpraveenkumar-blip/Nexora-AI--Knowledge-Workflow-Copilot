@@ -17,6 +17,7 @@ from frontend.services import agent_service, document_service
 from frontend.utils.context import api, user
 from frontend.utils.error_handler import show_error
 from frontend.utils.formatters import ms, timestamp
+from frontend.utils.session import ensure_session
 
 _AGENT_VISUALS = {
     "copilot": ("indigo", "sparkles"),
@@ -162,6 +163,7 @@ def _render_execution(client, payload: dict, *, document_ids: list[str] | None =
 
 
 def render() -> None:
+    ensure_session()
     client, account = api(), user()
     top_bar(client, account)
     is_admin = (account or {}).get("role") == "admin"

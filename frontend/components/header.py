@@ -45,7 +45,7 @@ def _provider_pill(api: ApiClient) -> str:
         '<div style="display:flex;justify-content:flex-end">'
         '<span class="nx-provider-pill" title="Active LLM provider">'
         f'<span class="nx-dot" style="background:{colour}"></span>'
-        f"<strong>{label}</strong>&nbsp;·&nbsp;{model[:20]}</span></div>"
+        f"<strong>{label}</strong>&nbsp;·&nbsp;{model.split('/')[-1][:16]}</span></div>"
     )
 
 
@@ -69,7 +69,7 @@ def top_bar(api: ApiClient, user: dict, *, pending_approvals: int | None = None)
     is_admin = active_user.get("role") == "admin"
 
     if st.session_state.pop("_nx_navigate_search", False):
-        target = "pages/search_explorer.py" if is_admin else "pages/knowledge_base.py"
+        target = "views/knowledge_base.py"
         safe_switch_page(target)
 
     dev_mode = is_admin and bool(st.session_state.get("developer_mode", False))
@@ -77,11 +77,11 @@ def top_bar(api: ApiClient, user: dict, *, pending_approvals: int | None = None)
     with st.container(key="nxtopbar"):
         if is_admin:
             back_col, fwd_col, search_col, status_col, trace_col, bell_col, gear_col, theme_col, cta_col = st.columns(
-                [0.78, 0.78, 2.25, 1.50, 0.96, 0.50, 0.44, 0.44, 1.35], gap="small"
+                [0.70, 0.70, 3.10, 1.55, 0.95, 0.50, 0.44, 0.44, 1.30], gap="small"
             )
         else:
             back_col, fwd_col, search_col, status_col, bell_col, gear_col, theme_col, cta_col = st.columns(
-                [0.78, 0.78, 2.85, 1.65, 0.52, 0.46, 0.46, 1.45], gap="small"
+                [0.70, 0.70, 3.60, 1.55, 0.52, 0.46, 0.46, 1.35], gap="small"
             )
             trace_col = None
 
@@ -126,7 +126,8 @@ def top_bar(api: ApiClient, user: dict, *, pending_approvals: int | None = None)
                     help="Open Pipeline Trace & Observability (tokenization, chunking, vector IDs, cost)",
                     width="stretch",
                 ):
-                    safe_switch_page("pages/observability.py")
+                    st.session_state["developer_mode"] = not dev_mode
+                    st.rerun()
 
         with bell_col:
             bell_label = f"🔔 {min(pending_approvals, 99)}" if pending_approvals > 0 else "🔔"
@@ -140,11 +141,11 @@ def top_bar(api: ApiClient, user: dict, *, pending_approvals: int | None = None)
                 ),
                 width="stretch",
             ):
-                safe_switch_page("pages/approvals.py")
+                safe_switch_page("views/workflows.py")
 
         with gear_col:
             if st.button("⚙" if is_admin else "👤", key="nx_topbar_settings", help=("Open Admin Settings" if is_admin else "Account & Profile (name, password, theme)"), width="stretch"):
-                safe_switch_page("pages/settings.py")
+                safe_switch_page("views/settings.py")
 
         with theme_col:
             theme = st.session_state.get("theme", "light")
@@ -166,6 +167,6 @@ def top_bar(api: ApiClient, user: dict, *, pending_approvals: int | None = None)
 
         with cta_col:
             if st.button("✦ Ask NEXORA AI", key="nx_topbar_cta", type="primary", width="stretch"):
-                safe_switch_page("pages/assistant.py")
+                safe_switch_page("views/assistant.py")
 
     st.markdown('<div class="nx-spacer"></div>', unsafe_allow_html=True)

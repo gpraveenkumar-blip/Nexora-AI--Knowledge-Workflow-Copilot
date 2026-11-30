@@ -52,11 +52,42 @@ migration:
 sample:
 	$(PYTHON) scripts/make_sample_pdf.py
 
-docker:
+# --- Docker -----------------------------------------------------------------
+# Zero-setup demo: no .env needed, hashing embedder, admin created on first boot.
+up:
 	docker compose up --build
 
-docker-down:
+up-d:
+	docker compose up --build -d
+
+down:
+	docker compose down
+
+down-clean:
 	docker compose down -v
+
+logs:
+	docker compose logs -f backend
+
+# Production: needs a .env with JWT_SECRET_KEY, POSTGRES_PASSWORD and LLM_API_KEY.
+prod:
+	docker compose -f compose.prod.yaml up -d --build
+
+prod-down:
+	docker compose -f compose.prod.yaml down
+
+# Rebuild only what changed (layer cache does the rest).
+rebuild:
+	docker compose build backend frontend
+	docker compose up -d
+
+# Hot reload: source is mounted, nothing is rebuilt while you edit.
+dev:
+	docker compose up
+
+# Backwards-compatible aliases
+docker: up
+docker-down: down-clean
 
 clean:
 	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true

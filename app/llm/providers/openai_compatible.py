@@ -112,7 +112,7 @@ class OpenAICompatibleProvider(BaseLLMProvider):
         if not text.strip() and not tool_calls:
             # A model may legitimately answer with an empty string; the caller
             # decides. We surface it as an empty response, never as a fake answer.
-            self.require_text(text)
+            self.require_text(text, choice.get("finish_reason") or "stop")
 
         return LLMResponse(
             text=text.strip(),

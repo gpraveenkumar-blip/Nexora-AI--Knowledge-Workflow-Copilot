@@ -18,7 +18,7 @@ from frontend.components import art, layout
 
 ROOT = Path(__file__).resolve().parents[1]
 STYLES = ROOT / "frontend" / "styles"
-PAGES = ROOT / "frontend" / "pages"
+PAGES = ROOT / "frontend" / "views"
 
 THEME = (STYLES / "theme.css").read_text(encoding="utf-8")
 COMPONENTS = (STYLES / "components.css").read_text(encoding="utf-8")
@@ -47,8 +47,8 @@ def test_both_themes_are_defined():
 @pytest.mark.parametrize("rule,reason", [
     ('[data-testid="stSidebar"]', "the sidebar must be styled"),
     ("--nx-grad-sidebar", "the sidebar must use the navy gradient"),
-    ('a[aria-current="page"]', "the active nav item must be highlighted"),
-    ('href$="/approvals"', "the approvals badge targets the nav href"),
+    ('[data-testid="stSidebarNavLink"][aria-current="page"]',
+     "the active nav item must be highlighted"),
     ('div[class*="st-key-nxhero"]', "the hero is styled through its keyed container"),
     ('div[class*="st-key-nxpanel_"]', "panels are styled through their keyed container"),
     ('div[class*="st-key-nxqa_"]', "quick actions are styled through their keyed container"),
@@ -76,10 +76,11 @@ def test_no_duplicate_root_token_block():
 
 
 # -------------------------------------------------------------- components
-def test_logo_is_a_gradient_svg():
+def test_logo_is_a_flat_svg():
     svg = art.logo()
     assert svg.startswith("<svg") and svg.rstrip().endswith("</svg>")
-    assert "linearGradient" in svg and "22d3ee" in svg
+    assert "linearGradient" not in svg, "the classic theme uses flat fills"
+    assert "#2563eb" in svg.lower() or "#2563EB" in svg
 
 
 def test_logo_with_wordmark_renders_brand_classes():
@@ -103,11 +104,11 @@ def test_unknown_icon_falls_back_instead_of_breaking():
     assert "<svg" in art.icon("does-not-exist")
 
 
-def test_hero_art_is_a_complete_svg():
+def test_hero_art_is_a_complete_flat_svg():
     svg = art.hero_art()
     assert svg.count("<svg") == 1 and svg.count("</svg>") == 1
-    assert "linearGradient" in svg
-    assert len(svg) > 2000, "the hero illustration should be substantial"
+    assert "linearGradient" not in svg, "the classic theme uses flat fills"
+    assert len(svg) > 800, "the hero illustration should be substantial"
 
 
 def test_kpi_card_emits_the_expected_markup():
@@ -138,15 +139,15 @@ from frontend.components.states import empty, page_header
 page_header("Dashboard", "Subtitle", icon_name="dashboard")
 layout.hero(eyebrow="Ready", title="Welcome to", highlight="NEXORA AI",
             subtitle="Copilot", text="Body copy",
-            primary_label="Start", primary_page="pages/assistant.py",
-            secondary_label="Explore", secondary_page="pages/help_page.py")
+            primary_label="Start", primary_page="views/assistant.py",
+            secondary_label="Explore", secondary_page="views/help_page.py")
 layout.kpi_row([{"label": "Documents", "value": "12", "icon": "database", "tone": "indigo"}])
 with layout.panel("Analytics", key="testpanel", subtitle="sub", action_label="View",
-                  action_page="pages/activity.py"):
+                  action_page="views/workflows.py"):
     st.write("body")
 layout.activity_feed([{"action": "document.uploaded", "label": "Uploaded", "summary": "x",
                        "created_at": "2026-11-25T10:00:00+00:00"}])
-layout.quick_actions([("Upload", "upload", "pages/knowledge_base.py")])
+layout.quick_actions([("Upload", "upload", "views/knowledge_base.py")])
 empty("Nothing here", "Body")
 """
 
@@ -170,12 +171,11 @@ def test_components_render_without_error():
 PAGE_FILES = sorted(path for path in PAGES.glob("*.py") if not path.stem.startswith("__"))
 
 
-def test_all_thirteen_pages_exist():
+def test_all_seven_pages_exist():
     names = {path.stem for path in PAGE_FILES}
-    expected = {"overview", "assistant", "knowledge_base", "search_explorer", "agents",
-                "workflows", "approvals", "tool_registry", "activity", "evaluations",
-                "observability", "settings", "help_page"}
-    assert expected <= names, f"missing pages: {expected - names}"
+    expected = {"overview", "assistant", "knowledge_base", "agents", "workflows",
+                "settings", "help_page"}
+    assert expected == names, f"unexpected page set: {names ^ expected}"
 
 
 @pytest.mark.parametrize("path", PAGE_FILES, ids=lambda p: p.stem)

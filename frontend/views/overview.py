@@ -18,6 +18,7 @@ from frontend.services import document_service, health_service
 from frontend.utils.context import api, user
 from frontend.utils.error_handler import show_error
 from frontend.utils.formatters import human_int, money_usd, ms, percent, timestamp
+from frontend.utils.session import ensure_session
 
 
 def _trend(current: float, previous: float) -> tuple[str, str]:
@@ -61,6 +62,7 @@ def _documents_added(documents: list[dict]) -> tuple[float, float]:
 
 
 def render() -> None:
+    ensure_session()
     client, account = api(), user()
     is_admin = (account or {}).get("role") == "admin"
     top_bar(client, account)
@@ -96,9 +98,9 @@ def render() -> None:
         text="Search, analyse, automate and collaborate across your documents — with "
              "page-level citations, tool-using agents and human-approved workflows.",
         primary_label="Start AI Assistant →",
-        primary_page="pages/assistant.py",
+        primary_page="views/assistant.py",
         secondary_label="Explore Features",
-        secondary_page="pages/help_page.py",
+        secondary_page="views/help_page.py",
     )
 
     # ----------------------------------------------------------------- KPIs
@@ -146,8 +148,8 @@ def render() -> None:
             "Analytics Overview",
             key="analytics",
             subtitle="Model requests and token volume, last 14 days",
-            action_label="Observability →" if is_admin else "",
-            action_page="pages/observability.py" if is_admin else "",
+            action_label="",
+            action_page="",
             icon_name="chart",
         ):
             if not timeline:
@@ -182,8 +184,8 @@ def render() -> None:
             "Recent Activity",
             key="activity",
             subtitle="Live audit trail",
-            action_label="View all →" if is_admin else "",
-            action_page="pages/activity.py" if is_admin else "",
+            action_label="",
+            action_page="",
             icon_name="activity",
         ):
             events = data.get("recent_activity", [])
@@ -194,17 +196,17 @@ def render() -> None:
                    icon_name="zap"):
             if is_admin:
                 quick_actions([
-                    ("Upload Document", "upload", "pages/knowledge_base.py"),
-                    ("Create Workflow", "workflow", "pages/workflows.py"),
-                    ("Search Knowledge", "search", "pages/search_explorer.py"),
-                    ("Manage Agents", "bot", "pages/agents.py"),
+                    ("Upload Document", "upload", "views/knowledge_base.py"),
+                    ("Create Workflow", "workflow", "views/workflows.py"),
+                    ("Search Knowledge", "search", "views/knowledge_base.py"),
+                    ("Manage Agents", "bot", "views/agents.py"),
                 ])
             else:
                 quick_actions([
-                    ("Upload Document", "upload", "pages/knowledge_base.py"),
-                    ("Create Workflow", "workflow", "pages/workflows.py"),
-                    ("Ask AI Assistant", "chat", "pages/assistant.py"),
-                    ("Manage Agents", "bot", "pages/agents.py"),
+                    ("Upload Document", "upload", "views/knowledge_base.py"),
+                    ("Create Workflow", "workflow", "views/workflows.py"),
+                    ("Ask AI Assistant", "chat", "views/assistant.py"),
+                    ("Manage Agents", "bot", "views/agents.py"),
                 ])
 
     st.markdown('<div class="nx-spacer"></div>', unsafe_allow_html=True)
@@ -216,7 +218,7 @@ def render() -> None:
         with panel("Knowledge Base Health", key="kbhealth",
                    subtitle="Indexing state and embedding configuration",
                    action_label="Open Knowledge Base →",
-                   action_page="pages/knowledge_base.py",
+                   action_page="views/knowledge_base.py",
                    icon_name="database"):
             embedding = system.get("embedding", {}) or {}
             index = system.get("index", {}) or {}
@@ -241,7 +243,7 @@ def render() -> None:
         with panel("System Status", key="sysstatus",
                    subtitle="Measured, not assumed",
                    action_label="Settings →" if is_admin else "",
-                   action_page="pages/settings.py" if is_admin else "",
+                   action_page="views/settings.py" if is_admin else "",
                    icon_name="settings"):
             provider = data.get("provider", {})
             kv_table([

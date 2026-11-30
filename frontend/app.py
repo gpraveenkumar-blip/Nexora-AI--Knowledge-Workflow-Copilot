@@ -37,112 +37,65 @@ st.set_page_config(
     page_title=APP_NAME,
     page_icon="◈",
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="expanded",
 )
 
 
 def _build_pages(is_admin: bool) -> tuple[dict, dict[str, st.Page]]:
     p_overview = st.Page(
-        "pages/overview.py", title="Dashboard", icon=":material/grid_view:",
+        "views/overview.py", title="Dashboard", icon=":material/grid_view:",
         url_path="dashboard", default=True,
     )
     p_assistant = st.Page(
-        "pages/assistant.py", title="AI Assistant", icon=":material/forum:",
+        "views/assistant.py", title="AI Assistant", icon=":material/forum:",
         url_path="assistant",
     )
     p_kb = st.Page(
-        "pages/knowledge_base.py", title="Knowledge Base", icon=":material/library_books:",
+        "views/knowledge_base.py", title="Knowledge Base", icon=":material/library_books:",
         url_path="knowledge-base",
     )
     p_agents = st.Page(
-        "pages/agents.py", title="AI Agents", icon=":material/smart_toy:",
+        "views/agents.py", title="AI Agents", icon=":material/smart_toy:",
         url_path="agents",
     )
     p_workflows = st.Page(
-        "pages/workflows.py", title="Workflows", icon=":material/account_tree:",
+        "views/workflows.py", title="Workflows", icon=":material/account_tree:",
         url_path="workflows",
     )
-    p_approvals = st.Page(
-        "pages/approvals.py", title="Approvals", icon=":material/verified_user:",
-        url_path="approvals",
-    )
     p_settings = st.Page(
-        "pages/settings.py",
+        "views/settings.py",
         title="Settings" if is_admin else "Account & Profile",
         icon=":material/settings:" if is_admin else ":material/manage_accounts:",
         url_path="settings",
     )
     p_help = st.Page(
-        "pages/help_page.py", title="Help & Documentation", icon=":material/help:",
+        "views/help_page.py", title="Help & Documentation", icon=":material/help:",
         url_path="help",
     )
 
     page_map: dict[str, st.Page] = {
-        "pages/overview.py": p_overview,
-        "pages/assistant.py": p_assistant,
-        "pages/knowledge_base.py": p_kb,
-        "pages/agents.py": p_agents,
-        "pages/workflows.py": p_workflows,
-        "pages/approvals.py": p_approvals,
-        "pages/settings.py": p_settings,
-        "pages/help_page.py": p_help,
+        "views/overview.py": p_overview,
+        "views/assistant.py": p_assistant,
+        "views/knowledge_base.py": p_kb,
+        "views/agents.py": p_agents,
+        "views/workflows.py": p_workflows,
+        "views/settings.py": p_settings,
+        "views/help_page.py": p_help,
     }
 
     pages: dict = {
-        "User Workspace": [
+        "Workspace": [
             p_overview,
             p_assistant,
             p_kb,
             p_agents,
             p_workflows,
-            p_approvals,
+        ],
+        "Account": [
+            p_settings,
+            p_help,
         ],
     }
-
-    if is_admin:
-        p_observability = st.Page(
-            "pages/observability.py", title="Pipeline Trace & Observability",
-            icon=":material/monitoring:", url_path="observability",
-        )
-        p_search = st.Page(
-            "pages/search_explorer.py", title="Search Explorer", icon=":material/search:",
-            url_path="search",
-        )
-        p_tools = st.Page(
-            "pages/tool_registry.py", title="Tool Registry", icon=":material/handyman:",
-            url_path="tools",
-        )
-        p_evals = st.Page(
-            "pages/evaluations.py", title="Evaluations", icon=":material/rule:",
-            url_path="evals",
-        )
-        p_activity = st.Page(
-            "pages/activity.py", title="Activity History", icon=":material/history:",
-            url_path="activity",
-        )
-        page_map.update({
-            "pages/observability.py": p_observability,
-            "pages/search_explorer.py": p_search,
-            "pages/tool_registry.py": p_tools,
-            "pages/evaluations.py": p_evals,
-            "pages/activity.py": p_activity,
-        })
-        pages["Admin & Observability"] = [
-            p_observability,
-            p_search,
-            p_tools,
-            p_evals,
-            p_activity,
-            p_settings,
-        ]
-        pages["Support"] = [
-            p_help,
-        ]
-    else:
-        pages["Account"] = [
-            p_settings,
-            p_help,
-        ]
     return pages, page_map
 
 

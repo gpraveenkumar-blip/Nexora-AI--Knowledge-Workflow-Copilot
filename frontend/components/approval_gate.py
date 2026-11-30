@@ -323,4 +323,4 @@ def inline_response_approval(
                 key=f"open_queue_{safe_key}",
                 width="stretch",
             ):
-                safe_switch_page("pages/approvals.py")
+                safe_switch_page("views/workflows.py")

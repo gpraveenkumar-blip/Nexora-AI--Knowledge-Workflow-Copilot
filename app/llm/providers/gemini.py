@@ -141,7 +141,7 @@ class GeminiProvider(BaseLLMProvider):
         ]
 
         if not text.strip() and not tool_calls:
-            self.require_text(text)
+            self.require_text(text, (candidate.get("finishReason") or "").upper())
 
         usage = self.parse_usage(data.get("usageMetadata") or {}, request, text)
         return LLMResponse(

@@ -4,6 +4,9 @@ FROM python:3.12-slim AS base
 
 ARG PIP_DEFAULT_TIMEOUT=300
 ARG PIP_RETRIES=10
+# Set to false for a ~400 MB image that runs on the hashing embedder (demo).
+# true installs CPU PyTorch for sentence-transformers embeddings (production).
+ARG INSTALL_EMBEDDER=true
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -23,8 +26,10 @@ COPY requirements.txt .
 # Install CPU-only PyTorch first to avoid multi-GB CUDA wheels timing out,
 # then install backend dependencies with higher timeout and retry limits.
 RUN python -m pip install --upgrade pip --timeout ${PIP_DEFAULT_TIMEOUT} --retries ${PIP_RETRIES} \
- && python -m pip install --no-cache-dir --timeout ${PIP_DEFAULT_TIMEOUT} --retries ${PIP_RETRIES} \
-      --index-url https://download.pytorch.org/whl/cpu torch \
+ && if [ "$INSTALL_EMBEDDER" = "true" ]; then \
+      python -m pip install --no-cache-dir --timeout ${PIP_DEFAULT_TIMEOUT} --retries ${PIP_RETRIES} \
+        --index-url https://download.pytorch.org/whl/cpu torch ; \
+    fi \
  && python -m pip install --no-cache-dir --timeout ${PIP_DEFAULT_TIMEOUT} --retries ${PIP_RETRIES} \
       -r requirements.txt
 
