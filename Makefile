@@ -82,8 +82,9 @@ rebuild:
 	docker compose up -d
 
 # Hot reload: source is mounted, nothing is rebuilt while you edit.
+# Opt-in on purpose — see the header of compose.dev.yaml.
 dev:
-	docker compose up
+	docker compose -f compose.yaml -f compose.dev.yaml up
 
 # Backwards-compatible aliases
 docker: up

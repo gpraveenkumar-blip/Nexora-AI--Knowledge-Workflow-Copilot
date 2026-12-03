@@ -54,6 +54,16 @@ cp .env.example .env      # set JWT_SECRET_KEY, POSTGRES_PASSWORD, LLM_API_KEY
 docker compose -f compose.prod.yaml up -d --build
 ```
 
+### Editing the code with hot reload
+
+```bash
+docker compose -f compose.yaml -f compose.dev.yaml up     # or: make dev
+```
+
+Mounts the source into the containers and runs both servers in reload mode, so a saved file is live
+in a second. It is opt-in: run it from the project root (the folder holding `app/` and `frontend/`),
+or the mounts land on empty directories and the containers refuse to start with a message saying so.
+
 ## Quick start — without Docker (5 minutes)
 
 ```bash
@@ -226,6 +236,42 @@ nexora-ai/
 ```
 
 ---
+
+## When Docker itself is confused
+
+These are daemon problems, not project problems. Your data lives in named volumes and is not touched
+by any command below.
+
+**`network <id> not found` / `failed to set up container networking`**
+
+Docker Desktop was closed or restarted while the stack was running, so the project network vanished
+but the containers still point at it.
+
+```bash
+docker compose down --remove-orphans
+docker ps -aq --filter "label=com.docker.compose.project=nexora" | xargs -r docker rm -f
+docker network ls --filter "name=nexora" -q | xargs -r docker network rm
+docker compose up --build -d
+```
+
+PowerShell: replace `xargs -r docker rm -f` with `ForEach-Object { docker rm -f $_ }`.
+
+If `docker network rm` says *"has active endpoints"*, list them with
+`docker network inspect nexora_default` and remove those containers first. Still failing? Restart the
+engine: Docker Desktop → **Troubleshoot → Restart**.
+
+**`port is already allocated`**
+
+Something holds 8000 or 8501. Either stop it (`netstat -ano | findstr :8501`) or publish other host
+ports in `compose.yaml`: `"8080:8000"`, `"8502:8501"`.
+
+**A container from an older version keeps restarting**
+
+Old releases used `container_name: nexora-backend`, so they survive `docker compose down` from the
+new project. `docker rm -f nexora-backend nexora-db nexora-frontend`.
+
+**To avoid all of it:** stop the stack before closing Docker Desktop — `docker compose stop` — rather
+than shutting the app down with containers running.
 
 ## Documentation
 

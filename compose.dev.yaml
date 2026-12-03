@@ -1,0 +1,36 @@
+# Development stack — hot reload, no rebuild. OPT-IN, never automatic.
+#
+#   docker compose -f compose.yaml -f compose.dev.yaml up
+#
+# (or `make dev`). This file is deliberately NOT named compose.override.yaml:
+# that name is merged automatically, and if it is ever run from a directory
+# without app/ and frontend/ next to it, Docker creates empty folders, mounts
+# them over the image, and every service dies with
+#   ImportError: Can't find Python file alembic/env.py
+#   Error: Invalid value: File does not exist: frontend/app.py
+#
+# It mounts the source folders into the containers and runs both servers in
+# reload mode: edit a file, save, the change is live in a second or two.
+
+services:
+
+  backend:
+    volumes:
+      - ./app:/app/app:ro
+      - ./alembic:/app/alembic:ro
+      - ./datasets:/app/datasets:ro
+      - nexora_storage:/app/storage
+    command: >
+      sh -c "test -f /app/alembic/env.py ||
+             { echo 'SOURCE NOT MOUNTED: run this from the project root (the folder with app/ and frontend/), or use compose.yaml alone.'; exit 1; };
+             alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/app"
+
+  frontend:
+    volumes:
+      - ./frontend:/app/frontend:ro
+      - ./.streamlit:/app/.streamlit:ro
+    command: >
+      sh -c "test -f /app/frontend/app.py ||
+             { echo 'SOURCE NOT MOUNTED: run this from the project root.'; exit 1; };
+             streamlit run frontend/app.py --server.port=8501 --server.address=0.0.0.0 --server.headless=true"

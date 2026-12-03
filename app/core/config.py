@@ -56,7 +56,7 @@ class Settings(BaseSettings):
 
     # ------------------------------------------------------------------ app
     app_name: str = "NEXORA AI"
-    app_version: str = "1.3.3"
+    app_version: str = "1.3.4"
     app_description: str = "Intelligent Knowledge & Workflow Copilot"
     environment: str = "development"
     debug: bool = False

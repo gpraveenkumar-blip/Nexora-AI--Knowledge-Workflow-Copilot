@@ -4,6 +4,24 @@ Build date: 2026-11-25 · Python 3.12 · Linux sandbox (no Docker daemon, no GPU
 
 ---
 
+## Patch 1.3.4 — the dev override file could break a normal start
+
+`compose.override.yaml` was merged automatically by Compose. Run from a directory that does not hold
+`app/` and `frontend/` — an easy mistake after unzipping, since the archive has an outer folder —
+Docker creates those directories empty, mounts them over the image, and both containers die:
+
+```
+ImportError: Can't find Python file alembic/env.py
+Error: Invalid value: File does not exist: frontend/app.py
+```
+
+Nothing was wrong with the code or the image. Renamed to `compose.dev.yaml`, which Compose never
+merges on its own, so `docker compose up` can no longer mount anything. `make dev` passes both files
+explicitly, and each service now checks its mount first and prints *"SOURCE NOT MOUNTED: run this
+from the project root"* instead of a traceback.
+
+---
+
 ## Patch 1.3.3 — "ConnectError" now says which URL and why
 
 A custom OpenAI-compatible provider failed with *"Could not reach Custom (OpenAI-compatible):

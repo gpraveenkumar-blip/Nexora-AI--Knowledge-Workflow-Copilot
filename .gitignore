@@ -19,10 +19,14 @@ venv/
 *.sqlite3
 
 # runtime storage (uploads, indexes, caches, traces)
-storage/
+# "storage/*" + "!storage/.gitkeep" keeps the folder in git; a bare "storage/"
+# would exclude the directory itself, and git cannot re-include a file inside an
+# excluded directory — which is why storage/.gitkeep was never tracked.
+storage/*
 !storage/.gitkeep
 samples/
-
+storage/* 
+!storage/.gitkeep
 # frontend
 .streamlit/secrets.toml
 
